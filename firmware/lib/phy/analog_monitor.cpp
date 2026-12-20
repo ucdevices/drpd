@@ -63,7 +63,6 @@ void AnalogMonitor::readVBusValues() {
     float groundReference = _readVoltageFromCCLineChannel(ADCChannel::GroundReference);
 
     // Read voltage, scale and accumulate in averager
-    SELECT_PIN_MASK_FOR_CHANNEL(PHY_ANALOG_MONITOR_VBUS_SENSE_ADC_CHANNEL);
     float rawScaledVBusVoltage = std::max(
         0.0f, 
         _readVoltageFromADCChannel(PHY_ANALOG_MONITOR_VBUS_SENSE_ADC_CHANNEL) - groundReference) * 
@@ -79,7 +78,6 @@ void AnalogMonitor::readVBusValues() {
     // Read current, scale and accumulate in averager. Note that the current sense reading is relative to both a ground reference and a zero-current reference, so we need to subtract both before scaling.
     float currentZeroReference = _readVoltageFromCCLineChannel(ADCChannel::VRef1V65) - groundReference;
 
-    SELECT_PIN_MASK_FOR_CHANNEL(PHY_ANALOG_MONITOR_VBUS_ISENSE_ADC_CHANNEL);
     float currentSense = _readVoltageFromADCChannel(PHY_ANALOG_MONITOR_VBUS_ISENSE_ADC_CHANNEL) - groundReference - currentZeroReference;
     float rawScaledVBusCurrent = currentSense * PHY_ANALOG_MONITOR_VBUS_ISENSE_SCALE_FACTOR;
     _readings.rawVBusCurrent = rawScaledVBusCurrent;
