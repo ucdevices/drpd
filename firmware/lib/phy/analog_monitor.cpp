@@ -58,8 +58,12 @@ void AnalogMonitor::readVBusValues() {
     // Prevent other tasks from accessing the ADC while we read VBus values
     xSemaphoreTake(_adcAccessMutex, portMAX_DELAY);
 
-    // Get a ground ref
-
+    /*
+     * U302 feeds ADC2 for both reference readings. VBUS voltage (ADC1) and current
+     * (ADC0) bypass U302, so leave it on ground during the voltage read and on
+     * 1.65 V during the current read. Using the ADC numbers as mux addresses would
+     * switch the select lines to DUT CC2 and CC1 without sampling either signal.
+     */
     float groundReference = _readVoltageFromCCLineChannel(ADCChannel::GroundReference);
 
     // Read voltage, scale and accumulate in averager
