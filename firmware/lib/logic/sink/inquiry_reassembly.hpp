@@ -1,6 +1,6 @@
 /**
  * @file inquiry_reassembly.hpp
- * @copyright Copyright (c) 2026 MTA, Inc.
+ * @copyright Copyright (c) 2026 Uncommon Devices Inc.
  *
  * Bounded, host-testable extended inquiry payload reassembly primitive.
  */

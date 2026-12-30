@@ -1,6 +1,6 @@
 /**
  * @file parsers.ts
- * @copyright Copyright (c) 2026 MTA, Inc.
+ * @copyright Copyright (c) 2026 Uncommon Devices Inc.
  *
  * DRPD SCPI response parsers.
  */
@@ -503,15 +503,16 @@ export const parseDeviceStatus = (value: string | number): DeviceStatusFlags => 
  * @returns Device identity fields.
  */
 export const parseDeviceIdentity = (parts: string[]): DeviceIdentity => {
-  const normalizedParts =
-    parts.length === 1 && parts[0].includes(',')
-      ? parts[0].split(',').map((part) => part.trim())
-      : parts
+  // Some transports return the raw line. A quoted manufacturer can contain a comma.
+  const quoted = parts.length === 1 ? parts[0].match(/^\s*"([^"]*)"\s*,(.*)$/) : null
+  const normalizedParts = parts.length === 1
+    ? (quoted ? [quoted[1], ...quoted[2].split(',')] : parts[0].split(',')).map((part) => part.trim())
+    : parts
   if (normalizedParts.length !== 4) {
     throw new Error(`Invalid *IDN? response: ${parts.join(' ')}`)
   }
   return {
-    manufacturer: normalizedParts[0],
+    manufacturer: normalizedParts[0].replace(/^"(.*)"$/, '$1'),
     model: normalizedParts[1],
     serialNumber: normalizedParts[2],
     firmwareVersion: normalizedParts[3],

@@ -1,5 +1,5 @@
 """
-Copyright (c) 2025 MTA, Inc.
+Copyright (c) 2025 Uncommon Devices Inc.
 
 Helper functions for bit manipulation in 32-bit integers.
 These are used in various data objects to extract specific bits or ranges of bits.

@@ -1,7 +1,7 @@
 /**
  * @file 4b5b.hpp
  * @brief 4B/5B encoding and decoding lookup tables and macros.
- * @copyright Copyright (c) 2025 MTA, Inc.
+ * @copyright Copyright (c) 2025 Uncommon Devices Inc.
  * 
  */
 

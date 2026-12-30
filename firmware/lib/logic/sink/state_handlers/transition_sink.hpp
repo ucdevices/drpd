@@ -1,6 +1,6 @@
 /**
  * @file transition_sink.hpp
- * @copyright Copyright (c) 2026 MTA, Inc.
+ * @copyright Copyright (c) 2026 Uncommon Devices Inc.
  * 
  * The TransitionSinkStateHandler manages the behaviour of the Sink
  * in the PE_SNK_Transition_Sink state.

@@ -8,7 +8,7 @@ For this project, the important UX implication is that the UI is not just showin
 
 ## What Dr. PD Does
 
-Dr. PD is the hardware device this frontend talks to. In the codebase it appears as the device identifier `com.mta.drpd` and the display name `Dr. PD`.
+Dr. PD is the hardware device this frontend talks to. In the codebase it appears as the device identifier `com.ucdevices.drpd` and the display name `Dr. PD`.
 
 At a high level, Dr. PD acts as a USB-PD analysis and control instrument. It can:
 

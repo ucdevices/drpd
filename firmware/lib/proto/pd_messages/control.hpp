@@ -1,6 +1,6 @@
 /**
  * @file control.hpp
- * @copyright Copyright (c) 2025 MTA, Inc.
+ * @copyright Copyright (c) 2025 Uncommon Devices Inc.
  * 
  * The ControlMessage class represents a generic USB-PD control
  * message. Since control messages do not have data objects,

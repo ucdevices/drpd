@@ -1,7 +1,7 @@
 /// <reference lib="WebWorker" />
 /**
  * @file drpdIo.worker.ts
- * @copyright Copyright (c) 2026 MTA, Inc.
+ * @copyright Copyright (c) 2026 Uncommon Devices Inc.
  *
  * Worker that serializes DRPD transport calls and owns log stores.
  */

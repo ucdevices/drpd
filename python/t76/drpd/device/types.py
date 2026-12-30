@@ -1,5 +1,5 @@
 """
-Copyright (c) 2025 MTA, Inc.
+Copyright (c) 2025 Uncommon Devices Inc.
 
 Types and Enums for DRPD device communication.
 """

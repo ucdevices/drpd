@@ -1,6 +1,6 @@
 /**
  * @file window_averager.hpp
- * @copyright Copyright (c) 2025 MTA, Inc.
+ * @copyright Copyright (c) 2025 Uncommon Devices Inc.
  * 
  * WindowAverager is a utility template class that maintains a moving average
  * of the last N samples of a given data type. It is useful for smoothing out

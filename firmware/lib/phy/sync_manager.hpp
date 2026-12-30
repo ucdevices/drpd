@@ -1,6 +1,6 @@
 /**
  * @file sync_manager.hpp
- * @copyright Copyright (c) 2025 MTA, Inc.
+ * @copyright Copyright (c) 2025 Uncommon Devices Inc.
  * 
  * The SyncManager class manages the SYNC port's functionality.
  * 

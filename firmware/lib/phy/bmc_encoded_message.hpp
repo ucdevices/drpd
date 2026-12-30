@@ -1,6 +1,6 @@
 /**
  * @file bmc_encoded_message.hpp
- * @copyright Copyright (c) 2025 MTA, Inc.
+ * @copyright Copyright (c) 2025 Uncommon Devices Inc.
  * 
  * BMCEncodedMessage represents a USB-PD message that has been encoded
  * and can be transmitted using BMC encoding.

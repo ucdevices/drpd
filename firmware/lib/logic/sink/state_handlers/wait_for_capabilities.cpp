@@ -1,6 +1,6 @@
 /**
  * @file wait_for_capabilities.cpp
- * @copyright Copyright (c) 2026 MTA, Inc.
+ * @copyright Copyright (c) 2026 Uncommon Devices Inc.
  * 
  */
 

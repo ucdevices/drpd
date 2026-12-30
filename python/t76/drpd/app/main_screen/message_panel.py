@@ -1,5 +1,5 @@
 """
-Copyright (c) 2025 MTA, Inc.
+Copyright (c) 2025 Uncommon Devices Inc.
 
 This module defines the MessagePanel class for displaying USB-PD messages in a user interface.
 It includes a table for listing messages and a details section for showing message content.

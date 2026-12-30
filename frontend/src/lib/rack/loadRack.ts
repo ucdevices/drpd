@@ -51,15 +51,15 @@ const buildDefaultRackDocument = (): RackDocument => {
             id: 'row-default-trigger',
             flex: 0.3,
             instruments: [
-              buildDefaultInstrument('inst-default-timestrip', 'com.mta.drpd.timestrip', 100),
+              buildDefaultInstrument('inst-default-timestrip', 'com.ucdevices.drpd.timestrip', 100),
             ],
           },
           {
             id: 'row-default-log',
             flex: 1,
             instruments: [
-              buildDefaultInstrument('inst-default-log', 'com.mta.drpd.usbpd-log', 3),
-              buildDefaultInstrument('inst-default-detail', 'com.mta.drpd.message-detail', 1),
+              buildDefaultInstrument('inst-default-log', 'com.ucdevices.drpd.usbpd-log', 3),
+              buildDefaultInstrument('inst-default-detail', 'com.ucdevices.drpd.message-detail', 1),
             ],
           },
         ]
@@ -91,7 +91,13 @@ export const loadRackDocument = async (): Promise<RackDocument> => {
     return buildDefaultRackDocument()
   }
   try {
-    const data = JSON.parse(raw) as unknown
+    // Upgrade only identity fields, preserving user labels and unrelated device IDs.
+    const data = JSON.parse(raw, (key, value) => {
+      if (typeof value === 'string' && ['identifier', 'instrumentIdentifier', 'id', 'deviceRecordId'].includes(key)) {
+        return value.replace(/^com\.mta\.drpd(?=[:.]|$)/, 'com.ucdevices.drpd')
+      }
+      return value
+    }) as unknown
     if (!data || typeof data !== 'object') {
       throw new Error('Invalid rack document payload')
     }
@@ -249,12 +255,12 @@ const sanitizePositiveNumber = (value: number | undefined): number | undefined =
 const inferRackRowFlex = (row: RackRow): number => {
   const instrumentIdentifiers = new Set(row.instruments.map((instrument) => instrument.instrumentIdentifier))
   if (
-    instrumentIdentifiers.has('com.mta.drpd.usbpd-log') ||
-    instrumentIdentifiers.has('com.mta.drpd.message-detail')
+    instrumentIdentifiers.has('com.ucdevices.drpd.usbpd-log') ||
+    instrumentIdentifiers.has('com.ucdevices.drpd.message-detail')
   ) {
     return 1
   }
-  if (instrumentIdentifiers.has('com.mta.drpd.timestrip')) {
+  if (instrumentIdentifiers.has('com.ucdevices.drpd.timestrip')) {
     return 0.3
   }
   return 0.22
@@ -262,24 +268,24 @@ const inferRackRowFlex = (row: RackRow): number => {
 
 const inferRackInstrumentFlex = (instrumentIdentifier: string): number | undefined => {
   switch (instrumentIdentifier) {
-    case 'com.mta.drpd.vbus':
+    case 'com.ucdevices.drpd.vbus':
       return 10
-    case 'com.mta.drpd.charge-energy':
+    case 'com.ucdevices.drpd.charge-energy':
       return 7
-    case 'com.mta.drpd.cc-lines':
+    case 'com.ucdevices.drpd.cc-lines':
       return 7
-    case 'com.mta.drpd.device-status':
-    case 'com.mta.drpd.device-status-panel':
+    case 'com.ucdevices.drpd.device-status':
+    case 'com.ucdevices.drpd.device-status-panel':
       return 10
-    case 'com.mta.drpd.sink-control':
+    case 'com.ucdevices.drpd.sink-control':
       return 15
-    case 'com.mta.drpd.trigger':
+    case 'com.ucdevices.drpd.trigger':
       return 18
-    case 'com.mta.drpd.timestrip':
+    case 'com.ucdevices.drpd.timestrip':
       return 100
-    case 'com.mta.drpd.usbpd-log':
+    case 'com.ucdevices.drpd.usbpd-log':
       return 3
-    case 'com.mta.drpd.message-detail':
+    case 'com.ucdevices.drpd.message-detail':
       return 1
     default:
       return undefined

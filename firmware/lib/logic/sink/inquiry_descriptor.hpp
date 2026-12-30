@@ -1,6 +1,6 @@
 /**
  * @file inquiry_descriptor.hpp
- * @copyright Copyright (c) 2026 MTA, Inc.
+ * @copyright Copyright (c) 2026 Uncommon Devices Inc.
  *
  * Host-testable Sink inquiry protocol descriptors and response matching.
  */

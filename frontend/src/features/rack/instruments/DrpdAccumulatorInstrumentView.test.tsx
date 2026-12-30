@@ -32,12 +32,12 @@ class TestDRPDDevice extends DRPDDevice {
 
 const buildInstrument = (): RackInstrument => ({
   id: 'inst-charge-energy',
-  instrumentIdentifier: 'com.mta.drpd.charge-energy'
+  instrumentIdentifier: 'com.ucdevices.drpd.charge-energy'
 })
 
 const buildDeviceRecord = (): RackDeviceRecord => ({
   id: 'device-1',
-  identifier: 'com.mta.drpd',
+  identifier: 'com.ucdevices.drpd',
   displayName: 'Dr. PD',
   vendorId: 0x2e8a,
   productId: 0x000a

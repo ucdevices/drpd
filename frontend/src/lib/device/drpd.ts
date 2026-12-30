@@ -1,6 +1,6 @@
 /**
  * @file drpd.ts
- * @copyright Copyright (c) 2026 MTA, Inc.
+ * @copyright Copyright (c) 2026 Uncommon Devices Inc.
  *
  * DRPD device definition and exports.
  */
@@ -28,7 +28,7 @@ import {
   TriggerSenderFilter as TriggerSenderFilterValues,
   TriggerSyncMode as TriggerSyncModeValues,
 } from './drpd/types'
-const DRPD_MANUFACTURER_NAME = 'MTA Inc.'
+const DRPD_MANUFACTURER_NAMES = new Set(['Uncommon Devices Inc.', 'MTA Inc.', 'MTA, Inc.'])
 const DRPD_PRODUCT_NAME = 'Dr. PD'
 import {
   DRPDWorkerDeviceProxy,
@@ -183,7 +183,7 @@ export class DRPDDeviceDefinition extends Device {
    */
   public static verifyConnectedDevice = async (device: USBDevice): Promise<boolean> => {
     return (
-      (device.manufacturerName ?? '').trim() === DRPD_MANUFACTURER_NAME &&
+      DRPD_MANUFACTURER_NAMES.has((device.manufacturerName ?? '').trim()) &&
       (device.productName ?? '').trim() === DRPD_PRODUCT_NAME
     )
   }
@@ -193,7 +193,7 @@ export class DRPDDeviceDefinition extends Device {
    */
   public constructor() {
     super({
-      identifier: 'com.mta.drpd',
+      identifier: 'com.ucdevices.drpd',
       displayName: 'Dr. PD',
       usbSearch: [
         { vendorId: 0x2e8a, productId: 0x000a, note: 'Dr.PD VID/PID' },

@@ -1,6 +1,6 @@
 /**
  * @file select_capability.hpp
- * @copyright Copyright (c) 2026 MTA, Inc.
+ * @copyright Copyright (c) 2026 Uncommon Devices Inc.
  * 
  * The SelectCapabilityStateHandler manages the behaviour of the Sink
  * in the PE_SNK_Select_Capability state.

@@ -1,6 +1,6 @@
 /**
  * @file pps_status.hpp
- * @copyright Copyright (c) 2026 MTA, Inc.
+ * @copyright Copyright (c) 2026 Uncommon Devices Inc.
  *
  * PPS_Status Message Decoding
  *

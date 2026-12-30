@@ -1,6 +1,6 @@
 /**
  * @file cc_role_manager.hpp
- * @copyright Copyright (c) 2025 MTA, Inc.
+ * @copyright Copyright (c) 2025 Uncommon Devices Inc.
  * 
  * The CCRoleManager class manages the configuration of the CC (Configuration Channel)
  * roles for the CC lines. It allows setting and querying the roles for CC1 and CC2,

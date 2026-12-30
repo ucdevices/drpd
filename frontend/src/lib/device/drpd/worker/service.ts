@@ -1,6 +1,6 @@
 /**
  * @file service.ts
- * @copyright Copyright (c) 2026 MTA, Inc.
+ * @copyright Copyright (c) 2026 Uncommon Devices Inc.
  *
  * Main-thread client for the DRPD worker-backed transport/logging service.
  */

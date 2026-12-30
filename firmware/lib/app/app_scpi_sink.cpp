@@ -1,6 +1,6 @@
 /**
  * @file app_scpi_sink.cpp
- * @copyright Copyright (c) 2026 MTA, Inc.
+ * @copyright Copyright (c) 2026 Uncommon Devices Inc.
  * 
  */
 

@@ -1,6 +1,6 @@
 /**
  * @file deviceProxy.ts
- * @copyright Copyright (c) 2026 MTA, Inc.
+ * @copyright Copyright (c) 2026 Uncommon Devices Inc.
  *
  * Main-thread proxy for a DRPDDevice instance owned by the DRPD worker.
  */

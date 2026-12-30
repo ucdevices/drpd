@@ -1,6 +1,6 @@
 /**
  * @file source_capabilities.cpp
- * @copyright Copyright (c) 2025 MTA, Inc.
+ * @copyright Copyright (c) 2025 Uncommon Devices Inc.
  */
 
 #include "source_capabilities.hpp"

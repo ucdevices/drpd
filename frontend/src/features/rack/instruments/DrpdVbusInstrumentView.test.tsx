@@ -68,7 +68,7 @@ class TestDRPDDevice extends DRPDDevice {
  */
 const buildInstrument = (): RackInstrument => ({
   id: 'inst-1',
-  instrumentIdentifier: 'com.mta.drpd.vbus'
+  instrumentIdentifier: 'com.ucdevices.drpd.vbus'
 })
 
 /**
@@ -78,7 +78,7 @@ const buildInstrument = (): RackInstrument => ({
  */
 const buildDeviceRecord = (): RackDeviceRecord => ({
   id: 'device-1',
-  identifier: 'com.mta.drpd',
+  identifier: 'com.ucdevices.drpd',
   displayName: 'Dr. PD',
   vendorId: 0x2e8a,
   productId: 0x000a

@@ -1,6 +1,6 @@
 /**
  * @file analog_monitor.hpp
- * @copyright Copyright (c) 2025 MTA, Inc.
+ * @copyright Copyright (c) 2025 Uncommon Devices Inc.
  * 
  * The Analog Monitor is responsible for reading various analog signals
  * from the hardware using the ADC. These include:

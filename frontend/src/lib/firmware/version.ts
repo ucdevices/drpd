@@ -1,6 +1,6 @@
 /**
  * @file version.ts
- * @copyright Copyright (c) 2026 MTA, Inc.
+ * @copyright Copyright (c) 2026 Uncommon Devices Inc.
  *
  * Firmware version parsing and comparison helpers.
  */

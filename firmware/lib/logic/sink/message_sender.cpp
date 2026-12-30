@@ -1,6 +1,6 @@
 /**
  * @file message_sender.cpp
- * @copyright Copyright (c) 2026 MTA, Inc.
+ * @copyright Copyright (c) 2026 Uncommon Devices Inc.
  * 
  */
 

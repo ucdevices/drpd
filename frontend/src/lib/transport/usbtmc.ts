@@ -1,6 +1,6 @@
 /**
  * @file usbtmc.ts
- * @copyright Copyright (c) 2026 MTA, Inc. 
+ * @copyright Copyright (c) 2026 Uncommon Devices Inc.
  * 
  * The USBTMCTransport class provides connectivity to USBTMC-compliant instruments
  * using the WebUSB API. It supports sending SCPI commands, querying responses,

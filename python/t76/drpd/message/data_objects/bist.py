@@ -1,5 +1,5 @@
 """
-Copyright (c) 2025 MTA, Inc.
+Copyright (c) 2025 Uncommon Devices Inc.
 
 This module defines BIST Data Object (BISTDO) classes for USB-PD BIST messages.
 BIST Data Objects are used to indicate various BIST conditions in USB-PD communications.

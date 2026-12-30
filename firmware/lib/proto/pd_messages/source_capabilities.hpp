@@ -1,6 +1,6 @@
 /**
  * @file source_capabilities.hpp
- * @copyright Copyright (c) 2025 MTA, Inc.
+ * @copyright Copyright (c) 2025 Uncommon Devices Inc.
  * 
  * Source_Capabilities Message Encapsulation
  * 

@@ -78,10 +78,15 @@ const hexToBytes = (hex: string): Uint8Array => {
 }
 
 describe('drpd parsers', () => {
+  it.each(['Uncommon Devices Inc.', 'MTA Inc.', 'MTA, Inc.'])('reads quoted %s from firmware', (manufacturer) => {
+    const identity = parseDeviceIdentity(['"' + manufacturer + '",Dr.PD,ABC,1.0'])
+    expect(identity.manufacturer).toBe(manufacturer)
+  })
+
   it('parses device identity responses with commas', () => {
-    const identity = parseDeviceIdentity(['MTA Inc.,Dr. PD,ABC,1.0'])
+    const identity = parseDeviceIdentity(['Uncommon Devices Inc.,Dr. PD,ABC,1.0'])
     expect(identity).toEqual({
-      manufacturer: 'MTA Inc.',
+      manufacturer: 'Uncommon Devices Inc.',
       model: 'Dr. PD',
       serialNumber: 'ABC',
       firmwareVersion: '1.0',

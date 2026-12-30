@@ -8,7 +8,7 @@
 		(title "USB Ports")
 		(date "2026-01-13")
 		(rev "2601-B")
-		(company "MTA, Inc.")
+		(company "Uncommon Devices Inc.")
 		(comment 1 "© 2025-26")
 	)
 	(lib_symbols

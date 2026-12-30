@@ -1,5 +1,5 @@
 """
-Copyright (c) 2025 MTA, Inc.
+Copyright (c) 2025 Uncommon Devices Inc.
 
 OvpSetupModal displays a modal panel for setting the Over Voltage Protection (OVP)
 and Over Current Protection (OCP) thresholds.

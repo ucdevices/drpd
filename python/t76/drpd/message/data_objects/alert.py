@@ -1,5 +1,5 @@
 """
-Copyright (c) 2025 MTA, Inc.
+Copyright (c) 2025 Uncommon Devices Inc.
 
 This module defines Alert Data Object (ADO) classes for USB-PD Alert messages.
 Alert Data Objects are used to indicate various alert conditions in USB-PD communications.

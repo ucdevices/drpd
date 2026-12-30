@@ -1,6 +1,6 @@
 /**
  * @file logDecode.ts
- * @copyright Copyright (c) 2026 MTA, Inc.
+ * @copyright Copyright (c) 2026 Uncommon Devices Inc.
  *
  * Helpers for decoding logged USB-PD entries into concrete message classes.
  */

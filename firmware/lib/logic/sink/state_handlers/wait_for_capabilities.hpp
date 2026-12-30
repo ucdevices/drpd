@@ -1,6 +1,6 @@
 /**
  * @file wait_for_capabilities.hpp
- * @copyright Copyright (c) 2026 MTA, Inc.
+ * @copyright Copyright (c) 2026 Uncommon Devices Inc.
  * 
  * The WaitForCapabilitiesStateHandler manages the behaviour of the Sink
  * in the PE_SNK_Wait_for_Capabilities state.

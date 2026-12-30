@@ -1,6 +1,6 @@
 /**
  * @file transport.ts
- * @copyright Copyright (c) 2026 MTA, Inc.
+ * @copyright Copyright (c) 2026 Uncommon Devices Inc.
  *
  * Minimal transport interface for DRPD device drivers.
  */

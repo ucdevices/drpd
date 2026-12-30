@@ -9,9 +9,9 @@ export class DrpdVbusInstrument extends Instrument {
    */
   public constructor() {
     super({
-      identifier: 'com.mta.drpd.vbus',
+      identifier: 'com.ucdevices.drpd.vbus',
       displayName: 'VBUS',
-      supportedDeviceIdentifiers: ['com.mta.drpd'],
+      supportedDeviceIdentifiers: ['com.ucdevices.drpd'],
       defaultWidth: { mode: 'fixed', units: 10 },
       defaultUnits: 1,
       defaultFlex: 10,
@@ -30,9 +30,9 @@ export class DrpdChargeEnergyInstrument extends Instrument {
    */
   public constructor() {
     super({
-      identifier: 'com.mta.drpd.charge-energy',
+      identifier: 'com.ucdevices.drpd.charge-energy',
       displayName: 'Accumulator',
-      supportedDeviceIdentifiers: ['com.mta.drpd'],
+      supportedDeviceIdentifiers: ['com.ucdevices.drpd'],
       defaultWidth: { mode: 'fixed', units: 7 },
       defaultUnits: 1,
       defaultFlex: 7,
@@ -51,9 +51,9 @@ export class DrpdDeviceStatusInstrument extends Instrument {
    */
   public constructor() {
     super({
-      identifier: 'com.mta.drpd.device-status-panel',
+      identifier: 'com.ucdevices.drpd.device-status-panel',
       displayName: 'Device Status',
-      supportedDeviceIdentifiers: ['com.mta.drpd'],
+      supportedDeviceIdentifiers: ['com.ucdevices.drpd'],
       defaultWidth: { mode: 'fixed', units: 10 },
       defaultUnits: 1,
       defaultFlex: 10,
@@ -72,9 +72,9 @@ export class DrpdCcLinesInstrument extends Instrument {
    */
   public constructor() {
     super({
-      identifier: 'com.mta.drpd.cc-lines',
+      identifier: 'com.ucdevices.drpd.cc-lines',
       displayName: 'CC Lines',
-      supportedDeviceIdentifiers: ['com.mta.drpd'],
+      supportedDeviceIdentifiers: ['com.ucdevices.drpd'],
       defaultWidth: { mode: 'fixed', units: 7 },
       defaultUnits: 1,
       defaultFlex: 7,
@@ -93,9 +93,9 @@ export class DrpdSinkControlInstrument extends Instrument {
    */
   public constructor() {
     super({
-      identifier: 'com.mta.drpd.sink-control',
+      identifier: 'com.ucdevices.drpd.sink-control',
       displayName: 'Sink Control',
-      supportedDeviceIdentifiers: ['com.mta.drpd'],
+      supportedDeviceIdentifiers: ['com.ucdevices.drpd'],
       defaultWidth: { mode: 'fixed', units: 15 },
       defaultUnits: 1,
       defaultFlex: 15,
@@ -114,9 +114,9 @@ export class DrpdTriggerInstrument extends Instrument {
    */
   public constructor() {
     super({
-      identifier: 'com.mta.drpd.trigger',
+      identifier: 'com.ucdevices.drpd.trigger',
       displayName: 'Sync Trigger',
-      supportedDeviceIdentifiers: ['com.mta.drpd'],
+      supportedDeviceIdentifiers: ['com.ucdevices.drpd'],
       defaultWidth: { mode: 'fixed', units: 18 },
       defaultUnits: 1,
       defaultFlex: 18,
@@ -135,9 +135,9 @@ export class DrpdUsbPdLogInstrument extends Instrument {
    */
   public constructor() {
     super({
-      identifier: 'com.mta.drpd.usbpd-log',
+      identifier: 'com.ucdevices.drpd.usbpd-log',
       displayName: 'Message Log',
-      supportedDeviceIdentifiers: ['com.mta.drpd'],
+      supportedDeviceIdentifiers: ['com.ucdevices.drpd'],
       defaultWidth: { mode: 'fixed', units: 39 },
       defaultUnits: 1,
       defaultHeightMode: 'flex',
@@ -157,9 +157,9 @@ export class DrpdTimeStripInstrument extends Instrument {
    */
   public constructor() {
     super({
-      identifier: 'com.mta.drpd.timestrip',
+      identifier: 'com.ucdevices.drpd.timestrip',
       displayName: 'Timestrip',
-      supportedDeviceIdentifiers: ['com.mta.drpd'],
+      supportedDeviceIdentifiers: ['com.ucdevices.drpd'],
       defaultWidth: { mode: 'flex' },
       defaultUnits: 1.25,
       defaultFlex: 100,
@@ -178,9 +178,9 @@ export class DrpdMessageDetailInstrument extends Instrument {
    */
   public constructor() {
     super({
-      identifier: 'com.mta.drpd.message-detail',
+      identifier: 'com.ucdevices.drpd.message-detail',
       displayName: 'Message Detail',
-      supportedDeviceIdentifiers: ['com.mta.drpd'],
+      supportedDeviceIdentifiers: ['com.ucdevices.drpd'],
       defaultWidth: { mode: 'flex' },
       defaultUnits: 1,
       defaultHeightMode: 'flex',

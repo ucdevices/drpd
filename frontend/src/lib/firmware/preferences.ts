@@ -1,6 +1,6 @@
 /**
  * @file preferences.ts
- * @copyright Copyright (c) 2026 MTA, Inc.
+ * @copyright Copyright (c) 2026 Uncommon Devices Inc.
  *
  * Local firmware updater preference persistence.
  */

@@ -1,6 +1,6 @@
 /**
  * @file ready.hpp
- * @copyright Copyright (c) 2026 MTA, Inc.
+ * @copyright Copyright (c) 2026 Uncommon Devices Inc.
  * 
  * The ReadySinkStateHandler manages the behaviour of the Sink
  * in the PE_SNK_Ready state.

@@ -67,11 +67,19 @@ import { buildDefaultLoggingConfig } from './drpd/logging'
 const createUsbDevice = () => ({
   productId: 0x000a,
   vendorId: 0x2e8a,
-  manufacturerName: 'MTA Inc.',
+  manufacturerName: 'Uncommon Devices Inc.',
   productName: 'Dr. PD',
 }) as USBDevice
 
 describe('DRPDDeviceDefinition', () => {
+  it.each(['Uncommon Devices Inc.', 'MTA Inc.', 'MTA, Inc.'])('accepts Dr. PD from %s', async (manufacturerName) => {
+    const usb = createUsbDevice()
+    Object.assign(usb, { manufacturerName })
+    expect(await DRPDDeviceDefinition.verifyConnectedDevice(usb)).toBe(true)
+    Object.assign(usb, { productName: 'Other' })
+    expect(await DRPDDeviceDefinition.verifyConnectedDevice(usb)).toBe(false)
+  })
+
   it('exposes USB search filters', () => {
     const device = new DRPDDeviceDefinition()
     expect(device.usbSearch[0]).toMatchObject({ vendorId: 0x2e8a, productId: 0x000a })

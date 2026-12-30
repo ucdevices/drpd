@@ -1,6 +1,6 @@
 /**
  * @file analog_monitor.cpp
- * @copyright Copyright (c) 2025 MTA, Inc.
+ * @copyright Copyright (c) 2025 Uncommon Devices Inc.
  * 
  */
 

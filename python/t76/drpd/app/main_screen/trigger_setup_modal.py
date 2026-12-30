@@ -1,5 +1,5 @@
 """
-Copyright (c) 2025 MTA, Inc.
+Copyright (c) 2025 Uncommon Devices Inc.
 
 TriggerSetupModal displays a modal panel for setting up the device's trigger
 """

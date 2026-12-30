@@ -28,7 +28,7 @@ No public classes or functions defined directly in this module.
 
 **Source:** `python/t76/drpd/message/bmc_sequence.py`
 
-Copyright (c) 2025 MTA, Inc.
+Copyright (c) 2025 Uncommon Devices Inc.
 
 This module defines the BMCSequence class for decoding USB-PD BMC sequences, including
 the extraction of SOP, kcodes, and CRC validation.
@@ -101,7 +101,7 @@ Attributes:
 
 **Source:** `python/t76/drpd/message/codes.py`
 
-Copyright (c) 2025 MTA, Inc.
+Copyright (c) 2025 Uncommon Devices Inc.
 
 This module defines the various k-codes used by USB-PD communications.
 
@@ -113,7 +113,7 @@ No public classes or functions defined directly in this module.
 
 **Exports:** `AlertDataObject`, `ExtendedADO`, `ExtendedAlertType`, `FixedSupplyExtendedADO`, `BatteryStatusExtendedADO`, `ManufacturerInfoExtendedADO`, `BistDataObject`, `BistCarrierMode`, `BistTestData`, `BistSharedTestModeEntry`, `BistSharedTestModeExit`, `BistReservedOrUnknown`, `BatterySupplyPDO`, `EPRAvsApdo`, `FixedSupplyPDO`, `SourcePDO`, `SPRAvsApdo`, `SPRPpsApdo`, `UnknownApdo`, `VariableSupplyPDO`, `BatterySinkPDO`, `EprAvsSinkApdo`, `FixedSinkPDO`, `SinkPDO`, `SprPpsSinkApdo`, `UnknownSinkApdo`, `VariableSinkPDO`, `RequestDO`, `FixedVariableRDO`, `BatteryRDO`, `PpsRDO`, `AvsSprRDO`, `AvsEprRDO`, `VDO`, `UvdmHeaderVDO`, `SvdmHeaderVDO`, `GenericPayloadVDO`, `UnknownVDO`, `IdHeaderVDO`, `CertStatVDO`, `ProductVDO`, `ProductTypeUfpVDO`, `ProductTypeDfpVDO`, `PassiveCableVDO`, `ActiveCableVDO1`, `ActiveCableVDO2`, `ActiveCableVDO3`, `AmaVDO`, `VpdVDO`, `SvidsVDO`, `ModesVDO`, `EnterModePayloadVDO`, `ExitModePayloadVDO`, `AttentionVDO`
 
-Copyright (c) 2025 MTA, Inc.
+Copyright (c) 2025 Uncommon Devices Inc.
 
 Data Objects module for USB Power Delivery message processing.
 Provides access to various Data Object classes for BIST, Power, Request, Alert, and Vendor messages.
@@ -124,7 +124,7 @@ No public classes or functions defined directly in this module.
 
 **Source:** `python/t76/drpd/message/data_objects/alert.py`
 
-Copyright (c) 2025 MTA, Inc.
+Copyright (c) 2025 Uncommon Devices Inc.
 
 This module defines Alert Data Object (ADO) classes for USB-PD Alert messages.
 Alert Data Objects are used to indicate various alert conditions in USB-PD communications.
@@ -340,7 +340,7 @@ Bits 15-0 contain the manufacturer-specific information field.
 
 **Source:** `python/t76/drpd/message/data_objects/bist.py`
 
-Copyright (c) 2025 MTA, Inc.
+Copyright (c) 2025 Uncommon Devices Inc.
 
 This module defines BIST Data Object (BISTDO) classes for USB-PD BIST messages.
 BIST Data Objects are used to indicate various BIST conditions in USB-PD communications.
@@ -614,7 +614,7 @@ Handling:
 
 **Exports:** `_bits`, `_u32`, `_byte`
 
-Copyright (c) 2025 MTA, Inc.
+Copyright (c) 2025 Uncommon Devices Inc.
 
 Helper functions for bit manipulation in 32-bit integers.
 These are used in various data objects to extract specific bits or ranges of bits.
@@ -625,7 +625,7 @@ No public classes or functions defined directly in this module.
 
 **Source:** `python/t76/drpd/message/data_objects/power.py`
 
-Copyright (c) 2025 MTA, Inc.
+Copyright (c) 2025 Uncommon Devices Inc.
 
 This module defines classes for decoding and representing USB Power Delivery (USB-PD)
 Power Data Objects (PDOs) used in Source_Capabilities messages. It includes support
@@ -1058,7 +1058,7 @@ and cannot satisfy any voltage/current requests until type is understood.
 
 **Source:** `python/t76/drpd/message/data_objects/request.py`
 
-Copyright (c) 2025 MTA, Inc.
+Copyright (c) 2025 Uncommon Devices Inc.
 
 This module defines Request Data Object (RDO) classes for USB-PD Request messages.
 Request Data Objects are sent by the Sink to request power from the Source.
@@ -1266,7 +1266,7 @@ Fields:
 
 **Source:** `python/t76/drpd/message/data_objects/sink.py`
 
-Copyright (c) 2025 MTA, Inc.
+Copyright (c) 2025 Uncommon Devices Inc.
 
 Power Data Objects (PDOs) for USB Power Delivery - Sink (Consumer) side.
 Defines classes to represent and interpret Sink PDOs, including Fixed, Variable, Battery, and APDO types.
@@ -1524,7 +1524,7 @@ Inherits from:
 
 **Source:** `python/t76/drpd/message/data_objects/vendor.py`
 
-Copyright (c) 2025 MTA, Inc.
+Copyright (c) 2025 Uncommon Devices Inc.
 
 Vendor Data Objects (VDOs) module for USB Power Delivery message processing.
 Provides access to various VDO classes for Unstructured VDM, Structured VDM, and Generic Payload VDOs.
@@ -2301,7 +2301,7 @@ Attention payload VDO (SVID/mode specific — shown generically).
 
 **Source:** `python/t76/drpd/message/header.py`
 
-Copyright (c) 2025 MTA, Inc.
+Copyright (c) 2025 Uncommon Devices Inc.
 
 This module defines the Header class for USB-PD messages, including the decoding of various fields
 such as message type, port roles, and actors involved in the communication.
@@ -2605,7 +2605,7 @@ No public classes or functions defined directly in this module.
 
 **Source:** `python/t76/drpd/message/messages/_base.py`
 
-Copyright (c) 2025 MTA, Inc.
+Copyright (c) 2025 Uncommon Devices Inc.
 
 Base message classes and factory for USB-PD messages.
 
@@ -3929,7 +3929,7 @@ Message wrapper for Vendor_Defined_Extended payloads.
 
 **Source:** `python/t76/drpd/message/sop.py`
 
-Copyright (c) 2025 MTA, Inc.
+Copyright (c) 2025 Uncommon Devices Inc.
 
 This module defines the SOP (Start of Packet) structure for USB-PD communications.
 

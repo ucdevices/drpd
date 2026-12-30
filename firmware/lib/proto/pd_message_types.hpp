@@ -1,6 +1,6 @@
 /**
  * @file pd_message_types.hpp
- * @copyright Copyright (c) 2025 MTA, Inc.
+ * @copyright Copyright (c) 2025 Uncommon Devices Inc.
  * 
  * The pd_message_types.hpp file defines enumerations for the various
  * USB Power Delivery (USB-PD) message types, including Control,

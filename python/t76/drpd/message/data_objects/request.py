@@ -1,5 +1,5 @@
 """
-Copyright (c) 2025 MTA, Inc.
+Copyright (c) 2025 Uncommon Devices Inc.
 
 This module defines Request Data Object (RDO) classes for USB-PD Request messages.
 Request Data Objects are sent by the Sink to request power from the Source.

@@ -1,6 +1,6 @@
 /**
  * @file hardware_revision.cpp
- * @copyright Copyright (c) 2026 MTA, Inc.
+ * @copyright Copyright (c) 2026 Uncommon Devices Inc.
  */
 
 #include "hardware_revision.hpp"

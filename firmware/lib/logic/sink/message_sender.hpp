@@ -1,6 +1,6 @@
 /**
  * @file message_sender.hpp
- * @copyright Copyright (c) 2026 MTA, Inc.
+ * @copyright Copyright (c) 2026 Uncommon Devices Inc.
  * 
  * The SinkMessageSender handles sending messages from the Sink
  * logic to the PHY layer via the BMC encoder, including managing

@@ -1,6 +1,6 @@
 /**
  * @file sink_context.cpp
- * @copyright Copyright (c) 2026 MTA, Inc.
+ * @copyright Copyright (c) 2026 Uncommon Devices Inc.
  */
 
 #include "sink_context.hpp"

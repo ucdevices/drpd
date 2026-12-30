@@ -1,6 +1,6 @@
 /**
  * @file firmwareUpdate.ts
- * @copyright Copyright (c) 2026 MTA, Inc.
+ * @copyright Copyright (c) 2026 Uncommon Devices Inc.
  *
  * Browser-side UF2 parsing and DRPD firmware-update orchestration.
  */

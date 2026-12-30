@@ -1,6 +1,6 @@
 /**
  * @file pd_header.hpp
- * @copyright Copyright (c) 2025 MTA, Inc.
+ * @copyright Copyright (c) 2025 Uncommon Devices Inc.
  * 
  * The PDHeader class represents the 16-bit header of a USB Power Delivery
  * message. It provides methods to decode and interpret the various fields

@@ -1,6 +1,6 @@
 /**
  * @file pdo_battery.hpp
- * @copyright Copyright (c) 2025 MTA, Inc.
+ * @copyright Copyright (c) 2025 Uncommon Devices Inc.
  * 
  * Battery Supply PDO (bits 31:30 = 01)
  * 

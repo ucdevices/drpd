@@ -12,6 +12,17 @@ from t76.drpd.device.device_system import DeviceSystem
 class TestDeviceSystem(unittest.IsolatedAsyncioTestCase):
     """Verify system SCPI wrappers."""
 
+    async def test_identify_preserves_current_and_legacy_manufacturers(self) -> None:
+        for manufacturer in ("Uncommon Devices Inc.", "MTA Inc.", "MTA, Inc."):
+            with self.subTest(manufacturer=manufacturer):
+                internal = MagicMock()
+                internal.query_ascii_values_and_check = AsyncMock(
+                    side_effect=[[manufacturer, "Dr.PD", "ABC", "1.0"], ["R2605-A"]]
+                )
+                info = await DeviceSystem(internal).identify()
+                self.assertEqual(info.manufacturer, manufacturer)
+                self.assertEqual(info.model, "Dr.PD")
+
     async def test_reset_writes_rst(self) -> None:
         internal = MagicMock()
         internal.write_ascii_and_check = AsyncMock()

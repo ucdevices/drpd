@@ -1,6 +1,6 @@
 /**
  * @file pd_extended_header.hpp
- * @copyright Copyright (c) 2026 MTA, Inc.
+ * @copyright Copyright (c) 2026 Uncommon Devices Inc.
  */
 
 #pragma once

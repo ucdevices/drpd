@@ -1,5 +1,5 @@
 """
-Copyright (c) 2025 MTA, Inc.
+Copyright (c) 2025 Uncommon Devices Inc.
 
 The DeviceEventManager class manages event observation and dispatching
 for DRPD devices.

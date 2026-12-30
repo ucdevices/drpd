@@ -1,6 +1,6 @@
 /**
  * @file hardware_revision.hpp
- * @copyright Copyright (c) 2026 MTA, Inc.
+ * @copyright Copyright (c) 2026 Uncommon Devices Inc.
  *
  * The HardwareRevisionConfig class detects which supported PCB revision the
  * firmware is running on. The board straps GPIO24 low on R2605-A; otherwise the

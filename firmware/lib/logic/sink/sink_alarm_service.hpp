@@ -1,6 +1,6 @@
 /**
  * @file sink_alarm_service.hpp
- * @copyright Copyright (c) 2026 MTA, Inc.
+ * @copyright Copyright (c) 2026 Uncommon Devices Inc.
  *
  * This header defines the Sink-specific alarm service used by Sink policy
  * timers.

@@ -1,5 +1,5 @@
 """
-Copyright (c) 2025 MTA, Inc.
+Copyright (c) 2025 Uncommon Devices Inc.
 
 This module defines the BMCSequence class for decoding USB-PD BMC sequences, including
 the extraction of SOP, kcodes, and CRC validation.
