@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { DRPDAnalogMonitor } from '../analogMonitor'
 import { DRPDCCBus } from '../ccBus'
 import { DRPDCapture } from '../capture'
@@ -560,5 +560,33 @@ describe('DRPD command groups', () => {
       params: [{ raw: 'SOURCE_1_5A' }],
     })
     expect(role).toBe(TestCcRole.SOURCE_1_5A)
+  })
+})
+
+describe('firmware build identification', () => {
+  it.each([
+    ['1.0.0-beta.2', false],
+    ['1.0.0-beta2', false],
+    ['1.0.0-beta.3', true],
+    ['1.0.0', true],
+  ] as const)('keeps the build separate from version %s', async (version, supported) => {
+    const transport = new MockTransport()
+    const query = vi.spyOn(transport, 'queryText')
+    transport.textResponses.set('*IDN?', ['Uncommon Devices Inc.', 'Dr.PD', 'ABC', version])
+    transport.textResponses.set('SYST:HW:REV?', ['R2605-A'])
+    transport.textResponses.set('SYST:BUILD?', ['abc12345'])
+    const identity = await new DRPDSystem(transport).identify()
+    expect(identity.firmwareVersion).toBe(version)
+    expect(identity.firmwareBuild).toBe(supported ? 'abc12345' : undefined)
+    expect(query.mock.calls.some(([command]) => command === 'SYST:BUILD?')).toBe(supported)
+  })
+
+  it('keeps the identity when the build query fails', async () => {
+    const transport = new MockTransport()
+    transport.textResponses.set('*IDN?', ['Uncommon Devices Inc.', 'Dr.PD', 'ABC', '1.0.0-beta.3'])
+    transport.textResponses.set('SYST:HW:REV?', ['R2605-A'])
+    const identity = await new DRPDSystem(transport).identify()
+    expect(identity.hardwareRevision).toBe('R2605-A')
+    expect(identity.firmwareBuild).toBeUndefined()
   })
 })

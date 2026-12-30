@@ -118,6 +118,7 @@ namespace T76::DRPD {
         void _queryUSDSChannel(const std::vector<T76::SCPI::ParameterValue> &);
         void _setCCMuxState(const std::vector<T76::SCPI::ParameterValue> &);
         void _queryCCMuxState(const std::vector<T76::SCPI::ParameterValue> &);
+        void _querySystemBuild(const std::vector<T76::SCPI::ParameterValue> &);
     };
 }
 
@@ -127,22 +128,22 @@ namespace T76::SCPI {
  * Memory Usage Estimate:
  * 
  * Trie Structure:
- *   - Total nodes: 1995
- *   - Children arrays: 1700
+ *   - Total nodes: 2007
+ *   - Children arrays: 1710
  *   - Node size: 8 bytes each
- *   - Trie memory: 15960 bytes
+ *   - Trie memory: 16056 bytes
  * 
  * Command System:
- *   - Commands: 105 (1260 bytes)
+ *   - Commands: 106 (1272 bytes)
  *   - Parameter descriptors: 672 bytes
  *   - String literals: 703 bytes
  * 
  * Total Memory Usage:
- *   - Code/Data (Flash): 18595 bytes (0.44% of 2MB)
+ *   - Code/Data (Flash): 18703 bytes (0.45% of 2MB)
  *   - Runtime (SRAM): 64 bytes (0.01% of 264KB)
  * 
  * Performance Characteristics:
- *   - Average lookup depth: ~26.8 character comparisons
+ *   - Average lookup depth: ~26.7 character comparisons
  *   - Memory access pattern: Sequential (cache-friendly)
  *   - Space complexity: O(total_command_chars)
  */    // Parameter descriptors for each command
@@ -2695,6 +2696,21 @@ namespace T76::SCPI {
     const TrieNode _node_ST_children[] = {
         { 'A', 0, 1, _node_STA_children, 0 }
     };
+    const TrieNode _node_SYST_colonBUILD_children[] = {
+        { '?', uint8_t(TrieNodeFlags::Terminal), 0, nullptr, 105 } // Terminal: SYSTem:BUILD?
+    };
+    const TrieNode _node_SYST_colonBUIL_children[] = {
+        { 'D', 0, 1, _node_SYST_colonBUILD_children, 0 }
+    };
+    const TrieNode _node_SYST_colonBUI_children[] = {
+        { 'L', 0, 1, _node_SYST_colonBUIL_children, 0 }
+    };
+    const TrieNode _node_SYST_colonBU_children[] = {
+        { 'I', 0, 1, _node_SYST_colonBUI_children, 0 }
+    };
+    const TrieNode _node_SYST_colonB_children[] = {
+        { 'U', 0, 1, _node_SYST_colonBU_children, 0 }
+    };
     const TrieNode _node_SYST_colonCONF_colonPHY_colonBMCD_colonCC_colonVREF_colonPWM_colonFREQ_colonRESE_children[] = {
         { 'T', uint8_t(TrieNodeFlags::Terminal), 0, nullptr, 14 } // Terminal: SYSTem:CONFiguration:PHY:BMCDecoder:CC:VREF:PWM:FREQuency:RESet
     };
@@ -3643,6 +3659,7 @@ namespace T76::SCPI {
         { 'P', 0, 1, _node_SYST_colonUP_children, 0 }
     };
     const TrieNode _node_SYST_colon_children[] = {
+        { 'B', 0, 1, _node_SYST_colonB_children, 0 },
         { 'C', 0, 1, _node_SYST_colonC_children, 0 },
         { 'E', 0, 1, _node_SYST_colonE_children, 0 },
         { 'F', 0, 1, _node_SYST_colonF_children, 0 },
@@ -3651,6 +3668,21 @@ namespace T76::SCPI {
         { 'S', 0, 1, _node_SYST_colonS_children, 0 },
         { 'T', 0, 1, _node_SYST_colonT_children, 0 },
         { 'U', 0, 1, _node_SYST_colonU_children, 0 }
+    };
+    const TrieNode _node_SYSTEM_colonBUILD_children[] = {
+        { '?', uint8_t(TrieNodeFlags::Terminal), 0, nullptr, 105 } // Terminal: SYSTem:BUILD?
+    };
+    const TrieNode _node_SYSTEM_colonBUIL_children[] = {
+        { 'D', 0, 1, _node_SYSTEM_colonBUILD_children, 0 }
+    };
+    const TrieNode _node_SYSTEM_colonBUI_children[] = {
+        { 'L', 0, 1, _node_SYSTEM_colonBUIL_children, 0 }
+    };
+    const TrieNode _node_SYSTEM_colonBU_children[] = {
+        { 'I', 0, 1, _node_SYSTEM_colonBUI_children, 0 }
+    };
+    const TrieNode _node_SYSTEM_colonB_children[] = {
+        { 'U', 0, 1, _node_SYSTEM_colonBU_children, 0 }
     };
     const TrieNode _node_SYSTEM_colonCONF_colonPHY_colonBMCD_colonCC_colonVREF_colonPWM_colonFREQ_colonRESE_children[] = {
         { 'T', uint8_t(TrieNodeFlags::Terminal), 0, nullptr, 14 } // Terminal: SYSTem:CONFiguration:PHY:BMCDecoder:CC:VREF:PWM:FREQuency:RESet
@@ -4600,6 +4632,7 @@ namespace T76::SCPI {
         { 'P', 0, 1, _node_SYSTEM_colonUP_children, 0 }
     };
     const TrieNode _node_SYSTEM_colon_children[] = {
+        { 'B', 0, 1, _node_SYSTEM_colonB_children, 0 },
         { 'C', 0, 1, _node_SYSTEM_colonC_children, 0 },
         { 'E', 0, 1, _node_SYSTEM_colonE_children, 0 },
         { 'F', 0, 1, _node_SYSTEM_colonF_children, 0 },
@@ -4610,13 +4643,13 @@ namespace T76::SCPI {
         { 'U', 0, 1, _node_SYSTEM_colonU_children, 0 }
     };
     const TrieNode _node_SYSTEM_children[] = {
-        { ':', 0, 8, _node_SYSTEM_colon_children, 0 }
+        { ':', 0, 9, _node_SYSTEM_colon_children, 0 }
     };
     const TrieNode _node_SYSTE_children[] = {
         { 'M', 0, 1, _node_SYSTEM_children, 0 }
     };
     const TrieNode _node_SYST_children[] = {
-        { ':', 0, 8, _node_SYST_colon_children, 0 },
+        { ':', 0, 9, _node_SYST_colon_children, 0 },
         { 'E', 0, 1, _node_SYSTE_children, 0 }
     };
     const TrieNode _node_SYS_children[] = {
@@ -6116,10 +6149,11 @@ namespace T76::SCPI {
         { &T76::DRPD::App::_queryUSDSChannel, 0, 0, nullptr }, // TEST:CCBUS:USDS:CHANNEL?
         { &T76::DRPD::App::_setCCMuxState, 1, 1, command_103_params }, // TEST:CCBUS:MUX
         { &T76::DRPD::App::_queryCCMuxState, 0, 0, nullptr }, // TEST:CCBUS:MUX?
+        { &T76::DRPD::App::_querySystemBuild, 0, 0, nullptr }, // SYSTem:BUILD?
     };
 
     template<>
-    const size_t T76::SCPI::Interpreter<T76::DRPD::App>::_commandCount = 105;
+    const size_t T76::SCPI::Interpreter<T76::DRPD::App>::_commandCount = 106;
 
     template<>
     const size_t T76::SCPI::Interpreter<T76::DRPD::App>::_maxParameterCount = 4;

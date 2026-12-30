@@ -1,0 +1,8 @@
+/**
+ * @file drpd_build_id.hpp
+ * @brief Firmware source revision generated at build time.
+ * @copyright Copyright (c) 2026 Uncommon Devices Inc.
+ */
+#pragma once
+
+#define DRPD_BUILD_ID "@DRPD_BUILD_ID@"

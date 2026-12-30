@@ -1186,3 +1186,7 @@ commands:
         message:     "Command protected"
         description: "Test SCPI commands are disabled in this firmware build."
     handler:      _queryCCMuxState
+
+  - syntax:       "SYSTem:BUILD?"
+    description:  "Return the short Git commit hash with a -dirty suffix for local firmware changes, or unknown if Git metadata is unavailable. Available since 1.0.0-beta.3. The build identifier is separate from the firmware version returned by *IDN?."
+    handler:      _querySystemBuild

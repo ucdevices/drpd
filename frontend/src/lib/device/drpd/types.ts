@@ -392,6 +392,8 @@ export interface DeviceIdentity {
   firmwareVersion: string
   ///< Optional hardware revision reported by the device.
   hardwareRevision?: string
+  ///< Git revision of the firmware, including any local change marker.
+  firmwareBuild?: string
 }
 
 /**

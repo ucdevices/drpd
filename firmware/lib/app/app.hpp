@@ -151,6 +151,12 @@ namespace T76::DRPD {
          * @param params SCPI parameters supplied by the interpreter, unused.
          */
         void _querySystemHardwareRevision(const std::vector<T76::SCPI::ParameterValue> &params);
+
+        /**
+         * @brief Report the firmware Git revision and local change marker.
+         * @param params Unused SCPI parameters.
+         */
+        void _querySystemBuild(const std::vector<T76::SCPI::ParameterValue> &params);
         void _enterFirmwareUpdater(const std::vector<T76::SCPI::ParameterValue> &params);
         void _queryBMCDecoderCCVrefVoltage(const std::vector<T76::SCPI::ParameterValue> &params);
         void _setBMCDecoderCCVrefVoltage(const std::vector<T76::SCPI::ParameterValue> &params);

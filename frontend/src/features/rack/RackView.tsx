@@ -341,6 +341,7 @@ const mergeRackDeviceIdentity = (
     ...record,
     deviceSerialNumber: identity.serialNumber || record.deviceSerialNumber,
     firmwareVersion: identity.firmwareVersion || record.firmwareVersion,
+    firmwareBuild: identity.firmwareBuild,
     hardwareRevision: identity.hardwareRevision || record.hardwareRevision,
   }
 }
@@ -3463,6 +3464,12 @@ export const RackView = ({
             disabled: true,
             onSelect: () => undefined,
           },
+          ...(record.firmwareBuild ? [{
+            id: `paired-device-${record.id}-build`,
+            label: `Firmware build: ${record.firmwareBuild}`,
+            disabled: true,
+            onSelect: () => undefined,
+          }] : []),
           {
             id: `paired-device-${record.id}-separator`,
             type: 'separator' as const,
