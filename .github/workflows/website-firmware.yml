@@ -1,0 +1,70 @@
+name: Review website firmware
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: website-firmware-review
+
+jobs:
+  review:
+    if: github.repository == 'ucdevices/drpd' && (github.event_name == 'workflow_dispatch' || startsWith(github.event.release.tag_name, 'v'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the website's trusted catalog generator
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: ucdevices/ucdevices.com
+          ref: main
+          token: ${{ secrets.WEBSITE_FIRMWARE_TOKEN }}
+          persist-credentials: false
+
+      - name: Refresh the catalog from published releases
+        id: catalog
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -euo pipefail
+          python3 scripts/firmware.py --refresh
+          if [[ -n "$RELEASE_TAG" ]]; then
+            jq -e --arg tag "$RELEASE_TAG" 'any(.releases[]; "v" + .version == $tag)' drpd-releases.json >/dev/null
+          fi
+          if git diff --quiet -- drpd-releases.json; then
+            echo "All published firmware is already listed." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          python3 scripts/firmware.py --build "$RUNNER_TEMP/site"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Open a website PR for review
+        if: steps.catalog.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.WEBSITE_FIRMWARE_TOKEN }}
+          GH_REPO: ucdevices/ucdevices.com
+        run: |
+          set -euo pipefail
+          gh auth setup-git --hostname github.com
+          branch="firmware/catalog-$(git hash-object drpd-releases.json)"
+          if git ls-remote --exit-code --heads origin "$branch"; then
+            git fetch origin "$branch"
+            git diff --exit-code HEAD FETCH_HEAD -- . ':!drpd-releases.json' >/dev/null
+            git diff --exit-code FETCH_HEAD -- drpd-releases.json >/dev/null
+          else
+            git switch -c "$branch"
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add drpd-releases.json
+            git commit -m 'Refresh verified Dr. PD releases'
+            git push origin "HEAD:refs/heads/$branch"
+          fi
+          url=$(gh pr list --base main --head "$branch" --json url --jq '.[0].url // empty')
+          if [[ -z "$url" ]]; then
+            url=$(gh pr create --base main --head "$branch" --title "Refresh verified Dr. PD firmware" \
+              --body "Review versions, channels and SHA-256 digests before publishing.")
+          fi
+          echo "[Review firmware changes]($url)" >> "$GITHUB_STEP_SUMMARY"

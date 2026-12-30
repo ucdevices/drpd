@@ -81,3 +81,17 @@ Click on the images below to view them in full size.
 ## Project status
 
 Dr. PD is now crowdfunding on Crowd Supply. Visit our [campaign page](https://www.crowdsupply.com/t76-org/dr-pd) for pricing, estimated delivery dates, and project updates.
+
+## Publishing firmware
+
+Attach `drpd-firmware-combined.uf2` to a draft GitHub release before publishing
+it. Use a tag like `v1.0.0` for Production or `v1.0.0-beta.3` for Beta and
+mark beta releases as prereleases. Publishing either runs **Review website
+firmware** on GitHub. Review and merge the resulting PR in `ucdevices/ucdevices.com`
+to deploy the verified files. Publishing a release does not merge the PR.
+
+Use **Actions → Review website firmware → Run workflow** on main to retry,
+including for older tags without the workflow or releases created using
+GitHub Actions' default token. The workflow needs the `WEBSITE_FIRMWARE_TOKEN`
+Actions secret, a fine-grained token for only `ucdevices/ucdevices.com` with
+Contents and Pull requests set to read and write.
