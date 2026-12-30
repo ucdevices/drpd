@@ -94,14 +94,26 @@ describe('BMC decoder configuration dialogs', () => {
       />,
     )
     const dialog = screen.getByRole('dialog', { name: 'Internal Settings' })
-    const voltageInput = await within(dialog).findByLabelText('CC reference voltage (V)')
+    // The dialog schedules initial focus separately from loading the device settings.
+    const tab = within(dialog).getByRole('tab', { name: 'BMC Decoder' })
+    const voltageInput = within(dialog).getByLabelText('CC reference voltage (V)')
+    await waitFor(() => {
+      expect(tab).toHaveFocus()
+      expect(voltageInput).toBeEnabled()
+      expect(voltageInput).toHaveValue(0.4)
+    })
+
     await userEvent.clear(voltageInput)
     await userEvent.type(voltageInput, '0.23')
+    expect(voltageInput).toHaveValue(0.23)
     expect(within(dialog).getByRole('button', { name: 'OK' })).toBeDisabled()
     expect(within(dialog).getByRole('alert')).toHaveTextContent('0.05 V increments')
     await userEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }))
+    expect(onOpenChange).toHaveBeenCalledWith(false)
     expect(bmcDecoder.setCCVrefVoltage).not.toHaveBeenCalled()
     expect(bmcDecoder.setCCVrefPwmFrequencyHz).not.toHaveBeenCalled()
+    expect(bmcDecoder.resetCCVrefVoltage).not.toHaveBeenCalled()
+    expect(bmcDecoder.resetCCVrefPwmFrequencyHz).not.toHaveBeenCalled()
   })
 
   it('closes with Escape without writing settings', async () => {
