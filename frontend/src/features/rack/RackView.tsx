@@ -188,7 +188,7 @@ const GET_STATUS_SIDE_EFFECT_WARNING_SUPPRESSED_STORAGE_KEY =
 const CABLE_INQUIRIES_VISIBLE = false
 const isEventProducingInquiry = (definition: InquiryDefinition): boolean => definition.active
 const TIMESTRIP_INSTRUMENT_IDENTIFIER = 'com.ucdevices.drpd.timestrip'
-const FIRMWARE_RELEASE_OWNER = 'T76-org'
+const FIRMWARE_RELEASE_OWNER = 'ucdevices'
 const FIRMWARE_RELEASE_REPO = 'drpd'
 const UPDATER_RECONNECT_TIMEOUT_MS = 10_000
 const UPDATER_RECONNECT_POLL_MS = 250
@@ -2351,7 +2351,7 @@ export const RackView = ({
 
   /** Open DRPD documentation in a new tab. */
   const handleOpenDocumentation = () => {
-    window.open('https://t76.org/drpd/docs', '_blank', 'noopener,noreferrer')
+    window.open('https://ucdevices.com/drpd/docs', '_blank', 'noopener,noreferrer')
   }
 
   /** Open the user's email client for DRPD feedback. */

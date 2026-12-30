@@ -112,7 +112,7 @@ export default function InteractiveDiagram(): React.ReactNode {
             Expand diagram
           </button>
           <a className="button button--secondary" href={iframeUrl} target="_blank" rel="noreferrer" data-drpd-kicanvas-open>
-            Open full-page {revision.label} diagram
+            {`Open full-page ${revision.label} diagram`}
           </a>
         </div>
       </div>

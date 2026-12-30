@@ -11,7 +11,7 @@ import {
 
 const asset = (name = DRPD_FIRMWARE_ASSET_NAME) => ({
   id: 1234,
-  url: `https://api.github.com/repos/T76-org/drpd/releases/assets/1234`,
+  url: `https://api.github.com/repos/ucdevices/drpd/releases/assets/1234`,
   name,
   browser_download_url: `https://example.test/${name}`,
   size: 123,

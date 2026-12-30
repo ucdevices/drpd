@@ -129,7 +129,7 @@ export default function InteractiveBom(): React.ReactNode {
             Expand BOM
           </button>
           <a className="button button--secondary" href={iframeUrl} target="_blank" rel="noreferrer" data-drpd-ibom-open>
-            Open full-page {revision.label} BOM
+            {`Open full-page ${revision.label} BOM`}
           </a>
         </div>
       </div>
