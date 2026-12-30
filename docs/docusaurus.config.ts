@@ -118,7 +118,7 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} T76. Built with Docusaurus.`,
+      copyright: `Copyright © ${new Date().getFullYear()} Uncommon Devices Inc. Built with Docusaurus.`,
     },
     prism: {
       theme: prismThemes.github,
