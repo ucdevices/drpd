@@ -1,5 +1,5 @@
 """
-Copyright (c) 2025 MTA, Inc.
+Copyright (c) 2025 Uncommon Devices Inc.
 
 The Device class enables communication with DRPD devices
 over USB using SCPI commands.

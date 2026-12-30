@@ -1,6 +1,6 @@
 /**
  * @file bmc_decoded_message.hpp
- * @copyright Copyright (c) 2025 MTA, Inc.
+ * @copyright Copyright (c) 2025 Uncommon Devices Inc.
  * 
  * The DecodedMessage class represents a message decoded from BMC-encoded data.
  * It provides methods to feed pulse timing data and retrieve the decoded

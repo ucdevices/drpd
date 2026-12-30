@@ -1,6 +1,6 @@
 /**
  * @file epr_mode_exit.hpp
- * @copyright Copyright (c) 2026 MTA, Inc.
+ * @copyright Copyright (c) 2026 Uncommon Devices Inc.
  *
  * This handler implements Sink-initiated EPR mode exit.
  */

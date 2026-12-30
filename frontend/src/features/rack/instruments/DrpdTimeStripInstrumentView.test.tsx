@@ -46,7 +46,7 @@ const buildCanvasContext = () => ({
  */
 const buildInstrument = (): RackInstrument => ({
   id: 'inst-timestrip',
-  instrumentIdentifier: 'com.mta.drpd.timestrip',
+  instrumentIdentifier: 'com.ucdevices.drpd.timestrip',
 })
 
 /**
@@ -70,7 +70,7 @@ const buildDeviceState = (
   ({
     record: {
       id: 'device-1',
-      identifier: 'com.mta.drpd',
+      identifier: 'com.ucdevices.drpd',
       displayName: 'DRPD',
       vendorId: 0,
       productId: 0,

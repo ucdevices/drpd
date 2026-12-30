@@ -1,7 +1,7 @@
 /**
  * @file persistent_config.hpp
  * @brief Versioned persistent configuration store backed by a reserved flash sector.
- * @copyright Copyright (c) 2026 MTA, Inc.
+ * @copyright Copyright (c) 2026 Uncommon Devices Inc.
  *
  * This module provides the firmware's persistent configuration mechanism. It
  * owns a dedicated flash sector that is intentionally excluded from the linked

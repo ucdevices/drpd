@@ -18,7 +18,7 @@ void App::_queryIDN(const std::vector<T76::SCPI::ParameterValue> &params) {
     char serialBuffer[2 * PICO_UNIQUE_BOARD_ID_SIZE_BYTES + 1];
     pico_get_unique_board_id_string(serialBuffer,
         sizeof(serialBuffer));
-    std::string response = "\"MTA Inc.\",Dr.PD," +
+    std::string response = "\"Uncommon Devices Inc.\",Dr.PD," +
         std::string(serialBuffer) + "," DRPD_FIRMWARE_VERSION;
     _sendTransportTextResponse(response);
 }

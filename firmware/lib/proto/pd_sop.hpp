@@ -1,6 +1,6 @@
 /**
  * @file pd_sop.hpp
- * @copyright Copyright (c) 2025 MTA, Inc.
+ * @copyright Copyright (c) 2025 Uncommon Devices Inc.
  * 
  * The SOP class represents the Start of Packet (SOP) token 
  * used in USB Power Delivery communication. It encapsulates

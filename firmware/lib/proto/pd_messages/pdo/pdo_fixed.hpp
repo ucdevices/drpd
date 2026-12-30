@@ -1,6 +1,6 @@
 /**
  * @file pdo_fixed.hpp
- * @copyright Copyright (c) 2025 MTA, Inc.
+ * @copyright Copyright (c) 2025 Uncommon Devices Inc.
  * 
  * Fixed Supply PDO (bits 31:30 = 00)
  * 

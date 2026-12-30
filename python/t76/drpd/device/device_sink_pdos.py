@@ -1,5 +1,5 @@
 """
-Copyright (c) 2025 MTA, Inc.
+Copyright (c) 2025 Uncommon Devices Inc.
 
 This module defines classes for representing Power Data Objects (PDOs)
 from SINK:PDO? SCPI command responses. It supports all six PDO types:

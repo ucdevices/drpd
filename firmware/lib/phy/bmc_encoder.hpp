@@ -1,6 +1,6 @@
 /**
  * @file bmc_encoder.hpp
- * @copyright Copyright (c) 2025 MTA, Inc.
+ * @copyright Copyright (c) 2025 Uncommon Devices Inc.
  * 
  * The BMCEncoder class is responsible for encoding and transmitting
  * USB Power Delivery messages using Biphase Mark Coding (BMC) over

@@ -1,5 +1,5 @@
 """
-Copyright (c) 2025 MTA, Inc.
+Copyright (c) 2025 Uncommon Devices Inc.
 
 This module defines the Header class for USB-PD messages, including the decoding of various fields
 such as message type, port roles, and actors involved in the communication.

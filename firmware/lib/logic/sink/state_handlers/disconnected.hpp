@@ -1,6 +1,6 @@
 /**
  * @file disconnected.hpp
- * @copyright Copyright (c) 2026 MTA, Inc.
+ * @copyright Copyright (c) 2026 Uncommon Devices Inc.
  * 
  * The Disconnected state handler manages the 
  * initial behaviour of the Sink when no cable is connected.

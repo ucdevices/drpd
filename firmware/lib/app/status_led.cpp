@@ -1,6 +1,6 @@
 /**
  * @file status_led.cpp
- * @copyright Copyright (c) 2026 MTA, Inc.
+ * @copyright Copyright (c) 2026 Uncommon Devices Inc.
  */
 
 #include "status_led.hpp"

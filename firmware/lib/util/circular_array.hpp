@@ -1,6 +1,6 @@
 /**
  * @file circular_array.hpp
- * @copyright Copyright (c) 2025 MTA, Inc.
+ * @copyright Copyright (c) 2025 Uncommon Devices Inc.
  * 
  * A simple thread-safe circular array implementation.
  * 

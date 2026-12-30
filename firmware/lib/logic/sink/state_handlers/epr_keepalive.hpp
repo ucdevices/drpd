@@ -1,6 +1,6 @@
 /**
  * @file epr_keepalive.hpp
- * @copyright Copyright (c) 2026 MTA, Inc.
+ * @copyright Copyright (c) 2026 Uncommon Devices Inc.
  *
  * This handler maintains EPR-mode liveness after entry succeeds.
  *

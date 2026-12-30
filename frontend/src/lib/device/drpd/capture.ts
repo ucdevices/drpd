@@ -1,6 +1,6 @@
 /**
  * @file capture.ts
- * @copyright Copyright (c) 2026 MTA, Inc.
+ * @copyright Copyright (c) 2026 Uncommon Devices Inc.
  *
  * DRPD capture command group.
  */

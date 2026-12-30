@@ -1,5 +1,5 @@
 """
-Copyright (c) 2025 MTA, Inc.
+Copyright (c) 2025 Uncommon Devices Inc.
 
 This module defines the SOP (Start of Packet) structure for USB-PD communications.
 """

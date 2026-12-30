@@ -1,6 +1,6 @@
 /**
  * @file cc_bus_manager.hpp
- * @copyright Copyright (c) 2025 MTA, Inc.
+ * @copyright Copyright (c) 2025 Uncommon Devices Inc.
  * 
  * The CCBusManager class manages the CC bus multiplexing between the Device Under Test (DUT)
  * and the Upstream Data Source (USDS). It allows selection of which CC line (CC1 or CC2) is connected

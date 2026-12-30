@@ -1,5 +1,5 @@
 """
-Copyright (c) 2025 MTA, Inc.
+Copyright (c) 2025 Uncommon Devices Inc.
 
 Data Objects module for USB Power Delivery message processing.
 Provides access to various Data Object classes for BIST, Power, Request, Alert, and Vendor messages.

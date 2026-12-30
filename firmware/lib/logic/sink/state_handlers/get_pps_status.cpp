@@ -1,6 +1,6 @@
 /**
  * @file get_pps_status.cpp
- * @copyright Copyright (c) 2026 MTA, Inc.
+ * @copyright Copyright (c) 2026 Uncommon Devices Inc.
  */
 
 #include "get_pps_status.hpp"

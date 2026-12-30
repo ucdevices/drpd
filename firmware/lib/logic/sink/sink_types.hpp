@@ -1,6 +1,6 @@
 /**
  * @file sink_types.hpp
- * @copyright Copyright (c) 2026 MTA, Inc.
+ * @copyright Copyright (c) 2026 Uncommon Devices Inc.
  *
  * Shared Sink logic enums live here so runtime state, context, handlers, and
  * orchestrator classes can depend on one canonical set of type definitions.

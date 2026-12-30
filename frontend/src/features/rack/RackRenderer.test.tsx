@@ -22,9 +22,9 @@ class TestPanelInstrument extends Instrument {
 class FlexInstrument extends Instrument {
   public constructor() {
     super({
-      identifier: 'com.mta.drpd.flex',
+      identifier: 'com.ucdevices.drpd.flex',
       displayName: 'Flex',
-      supportedDeviceIdentifiers: ['com.mta.drpd'],
+      supportedDeviceIdentifiers: ['com.ucdevices.drpd'],
       defaultWidth: { mode: 'flex' },
       defaultUnits: 1,
       defaultHeightMode: 'flex',
@@ -82,7 +82,7 @@ describe('RackRenderer', () => {
           instruments: [
             {
               id: 'inst-1',
-              instrumentIdentifier: 'com.mta.drpd.flex',
+              instrumentIdentifier: 'com.ucdevices.drpd.flex',
               flex: 3,
             },
           ],

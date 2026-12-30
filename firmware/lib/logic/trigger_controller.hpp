@@ -1,6 +1,6 @@
 /**
  * @file trigger_controller.hpp
- * @copyright Copyright (c) 2025 MTA, Inc.
+ * @copyright Copyright (c) 2025 Uncommon Devices Inc.
  * 
  * The TriggerController class manages triggering logic based on events from the BMC decoder.
  * 

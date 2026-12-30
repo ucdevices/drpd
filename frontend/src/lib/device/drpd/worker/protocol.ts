@@ -1,6 +1,6 @@
 /**
  * @file protocol.ts
- * @copyright Copyright (c) 2026 MTA, Inc.
+ * @copyright Copyright (c) 2026 Uncommon Devices Inc.
  *
  * Message protocol for DRPD worker-backed transport and logging services.
  */

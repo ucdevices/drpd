@@ -1,4 +1,4 @@
-# Copyright (c) 2025 MTA, Inc.
+# Copyright (c) 2025 Uncommon Devices Inc.
 #
 # Compile-time definitions for the CC Bus Controller component
 

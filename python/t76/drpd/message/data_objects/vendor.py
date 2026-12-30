@@ -1,5 +1,5 @@
 """
-Copyright (c) 2025 MTA, Inc.
+Copyright (c) 2025 Uncommon Devices Inc.
 
 Vendor Data Objects (VDOs) module for USB Power Delivery message processing.
 Provides access to various VDO classes for Unstructured VDM, Structured VDM, and Generic Payload VDOs.

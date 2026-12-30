@@ -1,6 +1,6 @@
 /**
  * @file send_response.cpp
- * @copyright Copyright (c) 2026 MTA, Inc.
+ * @copyright Copyright (c) 2026 Uncommon Devices Inc.
  */
 
 #include "send_response.hpp"

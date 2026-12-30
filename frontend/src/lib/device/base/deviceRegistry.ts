@@ -1,6 +1,6 @@
 /**
  * @file deviceRegistry.ts
- * @copyright Copyright (c) 2026 MTA, Inc.
+ * @copyright Copyright (c) 2026 Uncommon Devices Inc.
  *
  * Helpers for matching USB devices to device definitions and building WebUSB filters.
  */

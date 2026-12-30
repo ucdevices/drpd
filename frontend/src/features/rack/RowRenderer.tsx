@@ -59,10 +59,10 @@ export const RowRenderer = ({
   messageLogMenuItems?: MenuItem[]
 }) => {
   const instrumentMap = new Map(instruments.map((instrument) => [instrument.identifier, instrument]))
-  const drpdVbusInstrument = instrumentMap.get('com.mta.drpd.vbus')
-  if (drpdVbusInstrument && !instrumentMap.has('com.mta.drpd.device-status')) {
+  const drpdVbusInstrument = instrumentMap.get('com.ucdevices.drpd.vbus')
+  if (drpdVbusInstrument && !instrumentMap.has('com.ucdevices.drpd.device-status')) {
     // Legacy identifier support for saved rack documents created before the rename.
-    instrumentMap.set('com.mta.drpd.device-status', drpdVbusInstrument)
+    instrumentMap.set('com.ucdevices.drpd.device-status', drpdVbusInstrument)
   }
   const deviceStateMap = new Map(
     deviceStates.map((state) => [state.record.id, state]),
@@ -314,7 +314,7 @@ const renderInstrument = ({
   messageLogMenuItems?: MenuItem[]
 }): ReactNode => {
   switch (instrument.instrumentIdentifier) {
-    case 'com.mta.drpd.sink-control':
+    case 'com.ucdevices.drpd.sink-control':
       return (
         <DrpdSinkControlInstrumentView
           instrument={instrument}
@@ -326,7 +326,7 @@ const renderInstrument = ({
           onUpdateDeviceConfig={onUpdateDeviceConfig}
         />
       )
-    case 'com.mta.drpd.trigger':
+    case 'com.ucdevices.drpd.trigger':
       return (
         <DrpdTriggerInstrumentView
           instrument={instrument}
@@ -338,7 +338,7 @@ const renderInstrument = ({
           onUpdateDeviceConfig={onUpdateDeviceConfig}
         />
       )
-    case 'com.mta.drpd.usbpd-log':
+    case 'com.ucdevices.drpd.usbpd-log':
       return (
         <DrpdUsbPdLogInstrumentView
           instrument={instrument}
@@ -351,7 +351,7 @@ const renderInstrument = ({
           messageLogMenuItems={messageLogMenuItems}
         />
       )
-    case 'com.mta.drpd.timestrip':
+    case 'com.ucdevices.drpd.timestrip':
       return (
         <DrpdTimeStripInstrumentView
           instrument={instrument}
@@ -361,7 +361,7 @@ const renderInstrument = ({
           onRemove={onRemove}
         />
       )
-    case 'com.mta.drpd.message-detail':
+    case 'com.ucdevices.drpd.message-detail':
       return (
         <DrpdMessageDetailInstrumentView
           instrument={instrument}
@@ -371,8 +371,8 @@ const renderInstrument = ({
           onRemove={onRemove}
         />
       )
-    case 'com.mta.drpd.vbus':
-    case 'com.mta.drpd.device-status':
+    case 'com.ucdevices.drpd.vbus':
+    case 'com.ucdevices.drpd.device-status':
       return (
         <DrpdVbusInstrumentView
           instrument={instrument}
@@ -383,7 +383,7 @@ const renderInstrument = ({
           onRemove={onRemove}
         />
       )
-    case 'com.mta.drpd.device-status-panel':
+    case 'com.ucdevices.drpd.device-status-panel':
       return (
         <DrpdDeviceStatusInstrumentView
           instrument={instrument}
@@ -395,7 +395,7 @@ const renderInstrument = ({
           onUpdateDeviceConfig={onUpdateDeviceConfig}
         />
       )
-    case 'com.mta.drpd.charge-energy':
+    case 'com.ucdevices.drpd.charge-energy':
       return (
         <DrpdAccumulatorInstrumentView
           instrument={instrument}
@@ -406,7 +406,7 @@ const renderInstrument = ({
           onRemove={onRemove}
         />
       )
-    case 'com.mta.drpd.cc-lines':
+    case 'com.ucdevices.drpd.cc-lines':
       return (
         <DrpdCcLinesInstrumentView
           instrument={instrument}

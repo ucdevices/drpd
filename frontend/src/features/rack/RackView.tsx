@@ -187,7 +187,7 @@ const GET_STATUS_SIDE_EFFECT_WARNING_SUPPRESSED_STORAGE_KEY =
   'drpd:get-status-side-effect-warning-suppressed'
 const CABLE_INQUIRIES_VISIBLE = false
 const isEventProducingInquiry = (definition: InquiryDefinition): boolean => definition.active
-const TIMESTRIP_INSTRUMENT_IDENTIFIER = 'com.mta.drpd.timestrip'
+const TIMESTRIP_INSTRUMENT_IDENTIFIER = 'com.ucdevices.drpd.timestrip'
 const FIRMWARE_RELEASE_OWNER = 'T76-org'
 const FIRMWARE_RELEASE_REPO = 'drpd'
 const UPDATER_RECONNECT_TIMEOUT_MS = 10_000
@@ -5122,7 +5122,7 @@ const buildRackDeviceRecord = (
     productId: device.productId,
     serialNumber: serial,
     productName: device.productName ?? undefined,
-    ...(definition.identifier === 'com.mta.drpd'
+    ...(definition.identifier === 'com.ucdevices.drpd'
       ? { config: { captureEnabled: OnOffState.ON } }
       : {}),
   }
@@ -5139,7 +5139,7 @@ const buildRackDeviceDisplayName = (
   definition: { identifier: string; displayName: string },
   serial?: string,
 ): string => {
-  if (definition.identifier === 'com.mta.drpd' && serial) {
+  if (definition.identifier === 'com.ucdevices.drpd' && serial) {
     return `Dr. PD #${serial}`
   }
   return definition.displayName

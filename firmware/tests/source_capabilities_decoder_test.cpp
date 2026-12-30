@@ -1,6 +1,6 @@
 /**
  * @file source_capabilities_decoder_test.cpp
- * @copyright Copyright (c) 2026 MTA, Inc.
+ * @copyright Copyright (c) 2026 Uncommon Devices Inc.
  *
  * Host-buildable regression tests for Source_Capabilities PDO decoding.
  */

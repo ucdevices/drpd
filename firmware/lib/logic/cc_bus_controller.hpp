@@ -1,6 +1,6 @@
 /**
  * @file cc_bus_controller.hpp
- * @copyright Copyright (c) 2025 MTA, Inc.
+ * @copyright Copyright (c) 2025 Uncommon Devices Inc.
  * 
  * The CCBusController is responsible for managing the state of the CC bus,
  * detecting source and sink connections and configuring the bus multiplexer

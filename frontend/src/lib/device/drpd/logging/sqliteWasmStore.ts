@@ -1,6 +1,6 @@
 /**
  * @file sqliteWasmStore.ts
- * @copyright Copyright (c) 2026 MTA, Inc.
+ * @copyright Copyright (c) 2026 Uncommon Devices Inc.
  *
  * DRPD logging store backed by SQLite-WASM with OPFS persistence when available.
  */

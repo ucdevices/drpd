@@ -1,6 +1,6 @@
 /**
  * @file sink_raw_pd_message.hpp
- * @copyright Copyright (c) 2026 MTA, Inc.
+ * @copyright Copyright (c) 2026 Uncommon Devices Inc.
  *
  * Internal raw PD-message wrapper shared by Sink translation units.
  *

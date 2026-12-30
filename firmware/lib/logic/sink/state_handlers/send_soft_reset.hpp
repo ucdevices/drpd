@@ -1,6 +1,6 @@
 /**
  * @file send_soft_reset.hpp
- * @copyright Copyright (c) 2026 MTA, Inc.
+ * @copyright Copyright (c) 2026 Uncommon Devices Inc.
  *
  * This header defines the Sink policy handler for sending an SOP Soft_Reset
  * after a protocol error and waiting for the Source Accept response.

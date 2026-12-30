@@ -1,6 +1,6 @@
 /**
  * @file bmc_decoder.hpp
- * @copyright Copyright (c) 2025 MTA, Inc.
+ * @copyright Copyright (c) 2025 Uncommon Devices Inc.
  * 
  * The BMCDecoder class implements a BMC (Bi-Phase Mark Code) decoder using
  * the RP2350's PIO and DMA capabilities.

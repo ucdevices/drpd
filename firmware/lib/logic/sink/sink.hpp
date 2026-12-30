@@ -1,6 +1,6 @@
 /**
  * @file sink.hpp
- * @copyright Copyright (c) 2025 MTA, Inc.
+ * @copyright Copyright (c) 2025 Uncommon Devices Inc.
  *
  * This header defines the top-level Sink policy engine orchestrator.
  *

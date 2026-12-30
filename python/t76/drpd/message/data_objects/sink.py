@@ -1,5 +1,5 @@
 """
-Copyright (c) 2025 MTA, Inc.
+Copyright (c) 2025 Uncommon Devices Inc.
 
 Power Data Objects (PDOs) for USB Power Delivery - Sink (Consumer) side.
 Defines classes to represent and interpret Sink PDOs, including Fixed, Variable, Battery, and APDO types.

@@ -1,5 +1,5 @@
 """
-Copyright (c) 2025 MTA, Inc.
+Copyright (c) 2025 Uncommon Devices Inc.
 
 This module defines classes for decoding and representing USB Power Delivery (USB-PD)
 Power Data Objects (PDOs) used in Source_Capabilities messages. It includes support

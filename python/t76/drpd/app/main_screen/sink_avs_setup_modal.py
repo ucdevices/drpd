@@ -1,5 +1,5 @@
 """
-Copyright (c) 2025 MTA, Inc.
+Copyright (c) 2025 Uncommon Devices Inc.
 
 Modal for configuring AVS (Adjustable Voltage Supply) PDO requests.
 """

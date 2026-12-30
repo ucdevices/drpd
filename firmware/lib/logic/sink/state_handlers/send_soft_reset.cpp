@@ -1,6 +1,6 @@
 /**
  * @file send_soft_reset.cpp
- * @copyright Copyright (c) 2026 MTA, Inc.
+ * @copyright Copyright (c) 2026 Uncommon Devices Inc.
  */
 
 #include "send_soft_reset.hpp"

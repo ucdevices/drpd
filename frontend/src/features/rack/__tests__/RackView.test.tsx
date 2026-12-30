@@ -67,7 +67,7 @@ const mockTransportState = vi.hoisted(() => ({
     ['NOT_SUPPORTED,1,GET_REVISION,0,0,0'],
   ] as string[][],
   timestampResponse: ['1000'],
-  idnResponse: ['MTA Inc.,Dr. PD,ABC,1.0'],
+  idnResponse: ['Uncommon Devices Inc.,Dr. PD,ABC,1.0'],
   hardwareRevisionResponse: ['R2605-A'],
   captureCountResponse: ['0'],
   sentCommands: [] as string[],
@@ -334,7 +334,7 @@ const buildRackDocument = (overrides?: Partial<RackDocument> & { racks?: unknown
             instruments: [
               {
                 id: 'inst-1',
-                instrumentIdentifier: 'com.mta.drpd.device-status-panel'
+                instrumentIdentifier: 'com.ucdevices.drpd.device-status-panel'
               }
             ]
           },
@@ -343,7 +343,7 @@ const buildRackDocument = (overrides?: Partial<RackDocument> & { racks?: unknown
             instruments: [
               {
                 id: 'inst-2',
-                instrumentIdentifier: 'com.mta.drpd.device-status-panel'
+                instrumentIdentifier: 'com.ucdevices.drpd.device-status-panel'
               }
             ]
           }
@@ -522,7 +522,7 @@ const buildHydratedRackDocument = (): RackDocument =>
             instruments: [
               {
                 id: 'inst-status',
-                instrumentIdentifier: 'com.mta.drpd.device-status-panel',
+                instrumentIdentifier: 'com.ucdevices.drpd.device-status-panel',
               },
             ],
           },
@@ -531,7 +531,7 @@ const buildHydratedRackDocument = (): RackDocument =>
             instruments: [
               {
                 id: 'inst-vbus',
-                instrumentIdentifier: 'com.mta.drpd.vbus',
+                instrumentIdentifier: 'com.ucdevices.drpd.vbus',
               },
             ],
           },
@@ -540,7 +540,7 @@ const buildHydratedRackDocument = (): RackDocument =>
             instruments: [
               {
                 id: 'inst-trigger',
-                instrumentIdentifier: 'com.mta.drpd.trigger',
+                instrumentIdentifier: 'com.ucdevices.drpd.trigger',
               },
             ],
           },
@@ -549,7 +549,7 @@ const buildHydratedRackDocument = (): RackDocument =>
             instruments: [
               {
                 id: 'inst-sink',
-                instrumentIdentifier: 'com.mta.drpd.sink-control',
+                instrumentIdentifier: 'com.ucdevices.drpd.sink-control',
               },
             ],
           },
@@ -562,7 +562,7 @@ const buildBoundHydratedRackDocument = (): RackDocument => ({
   pairedDevices: [
     {
       id: 'device-1',
-      identifier: 'com.mta.drpd',
+      identifier: 'com.ucdevices.drpd',
       displayName: 'Dr. PD',
       vendorId: 0x2e8a,
       productId: 0x000a,
@@ -581,7 +581,7 @@ const buildBoundHydratedRackDocument = (): RackDocument => ({
           instruments: [
             {
               id: 'inst-status',
-              instrumentIdentifier: 'com.mta.drpd.device-status-panel',
+              instrumentIdentifier: 'com.ucdevices.drpd.device-status-panel',
             },
           ],
         },
@@ -590,7 +590,7 @@ const buildBoundHydratedRackDocument = (): RackDocument => ({
           instruments: [
             {
               id: 'inst-vbus',
-              instrumentIdentifier: 'com.mta.drpd.vbus',
+              instrumentIdentifier: 'com.ucdevices.drpd.vbus',
             },
           ],
         },
@@ -599,7 +599,7 @@ const buildBoundHydratedRackDocument = (): RackDocument => ({
           instruments: [
             {
               id: 'inst-trigger',
-              instrumentIdentifier: 'com.mta.drpd.trigger',
+              instrumentIdentifier: 'com.ucdevices.drpd.trigger',
             },
           ],
         },
@@ -608,7 +608,7 @@ const buildBoundHydratedRackDocument = (): RackDocument => ({
           instruments: [
             {
               id: 'inst-sink',
-              instrumentIdentifier: 'com.mta.drpd.sink-control',
+              instrumentIdentifier: 'com.ucdevices.drpd.sink-control',
             },
           ],
         },
@@ -630,7 +630,7 @@ const buildBoundMessageLogRackDocument = (): RackDocument => ({
           instruments: [
             {
               id: 'inst-log',
-              instrumentIdentifier: 'com.mta.drpd.usbpd-log',
+              instrumentIdentifier: 'com.ucdevices.drpd.usbpd-log',
             },
           ],
         },
@@ -853,7 +853,7 @@ const resetMockTransportState = (): void => {
     ['NOT_SUPPORTED,1,GET_REVISION,0,0,0'],
   ]
   mockTransportState.timestampResponse = ['1000']
-  mockTransportState.idnResponse = ['MTA Inc.,Dr. PD,ABC,1.0']
+  mockTransportState.idnResponse = ['Uncommon Devices Inc.,Dr. PD,ABC,1.0']
   mockTransportState.hardwareRevisionResponse = ['R2605-A']
   mockTransportState.captureCountResponse = ['0']
   mockTransportState.sentCommands = []
@@ -1003,7 +1003,7 @@ describe('RackView', () => {
         pairedDevices: [
           {
             id: 'device-1',
-            identifier: 'com.mta.drpd',
+            identifier: 'com.ucdevices.drpd',
             displayName: 'Dr. PD Idle',
             vendorId: 0x2e8a,
             productId: 0x000a,
@@ -1012,7 +1012,7 @@ describe('RackView', () => {
           },
           {
             id: 'device-2',
-            identifier: 'com.mta.drpd',
+            identifier: 'com.ucdevices.drpd',
             displayName: 'Dr. PD Connected',
             vendorId: 0x2e8a,
             productId: 0x000a,
@@ -1866,8 +1866,8 @@ describe('RackView', () => {
     mockTransportState.captureEnabledResponse = ['OFF']
     const document = buildHydratedRackDocument()
     document.pairedDevices = [{
-      id: 'com.mta.drpd:DRPD-TEST-001',
-      identifier: 'com.mta.drpd',
+      id: 'com.ucdevices.drpd:DRPD-TEST-001',
+      identifier: 'com.ucdevices.drpd',
       displayName: 'Dr. PD #DRPD-TEST-001',
       vendorId: 0x2e8a,
       productId: 0x000a,
@@ -2015,7 +2015,7 @@ describe('RackView', () => {
       <InstrumentBase
         instrument={{
           id: 'inst-1',
-          instrumentIdentifier: 'com.mta.drpd.device-status-panel'
+          instrumentIdentifier: 'com.ucdevices.drpd.device-status-panel'
         }}
         displayName="Device Status"
       />
@@ -2030,7 +2030,7 @@ describe('RackView', () => {
       <InstrumentBase
         instrument={{
           id: 'inst-1',
-          instrumentIdentifier: 'com.mta.drpd.device-status-panel'
+          instrumentIdentifier: 'com.ucdevices.drpd.device-status-panel'
         }}
         displayName="Device Status"
         headerControls={[
@@ -2064,7 +2064,7 @@ describe('RackView', () => {
       <InstrumentBase
         instrument={{
           id: 'inst-1',
-          instrumentIdentifier: 'com.mta.drpd.device-status-panel'
+          instrumentIdentifier: 'com.ucdevices.drpd.device-status-panel'
         }}
         displayName="Device Status"
         headerControls={[
@@ -2148,8 +2148,8 @@ describe('RackView', () => {
       mockTransportState.captureEnabledResponse = ['OFF']
       const document = buildHydratedRackDocument()
       document.pairedDevices = [{
-        id: 'com.mta.drpd:DRPD-TEST-001',
-        identifier: 'com.mta.drpd',
+        id: 'com.ucdevices.drpd:DRPD-TEST-001',
+        identifier: 'com.ucdevices.drpd',
         displayName: 'Dr. PD',
         vendorId: 0x2e8a,
         productId: 0x000a,
@@ -2245,7 +2245,7 @@ describe('RackView', () => {
   })
 
   it('opens calibration menu items under connected paired devices', async () => {
-    mockTransportState.idnResponse = ['MTA Inc.,Dr. PD,ABC,0.9.24']
+    mockTransportState.idnResponse = ['Uncommon Devices Inc.,Dr. PD,ABC,0.9.24']
     saveRackDocument(buildHydratedRackDocument())
     mockUSB([createUSBDevice()])
     render(<RackView />)
@@ -2260,7 +2260,7 @@ describe('RackView', () => {
   })
 
   it('hides BMC decoder configuration before firmware 0.9.24', async () => {
-    mockTransportState.idnResponse = ['MTA Inc.,Dr. PD,ABC,0.9.23']
+    mockTransportState.idnResponse = ['Uncommon Devices Inc.,Dr. PD,ABC,0.9.23']
     saveRackDocument(buildHydratedRackDocument())
     mockUSB([createUSBDevice()])
     render(<RackView />)
@@ -2273,7 +2273,7 @@ describe('RackView', () => {
   })
 
   it('warns before opening BMC decoder configuration', async () => {
-    mockTransportState.idnResponse = ['MTA Inc.,Dr. PD,ABC,0.9.24']
+    mockTransportState.idnResponse = ['Uncommon Devices Inc.,Dr. PD,ABC,0.9.24']
     saveRackDocument(buildHydratedRackDocument())
     mockUSB([createUSBDevice()])
     render(<RackView />)
@@ -2471,7 +2471,7 @@ describe('RackView', () => {
 
   it('checks for firmware updates after connected device firmware version is known', async () => {
     saveRackDocument(buildHydratedRackDocument())
-    mockTransportState.idnResponse = ['MTA Inc.,Dr. PD,ABC,1.0.0']
+    mockTransportState.idnResponse = ['Uncommon Devices Inc.,Dr. PD,ABC,1.0.0']
     const fetchMock = vi.fn(async () =>
       buildFetchResponse([
         buildFirmwareRelease('1.0.1'),
@@ -2500,7 +2500,7 @@ describe('RackView', () => {
 
   it('does not show a firmware update prompt for a suppressed target version', async () => {
     saveRackDocument(buildHydratedRackDocument())
-    mockTransportState.idnResponse = ['MTA Inc.,Dr. PD,ABC,1.0.0']
+    mockTransportState.idnResponse = ['Uncommon Devices Inc.,Dr. PD,ABC,1.0.0']
     window.localStorage.setItem('drpd:firmware-update:suppressed-versions', JSON.stringify(['1.0.1']))
     const fetchMock = vi.fn(async () => buildFetchResponse([buildFirmwareRelease('1.0.1')]))
     vi.stubGlobal('fetch', fetchMock)
@@ -2515,7 +2515,7 @@ describe('RackView', () => {
 
   it('persists prompt suppression when declining with the checkbox selected', async () => {
     saveRackDocument(buildHydratedRackDocument())
-    mockTransportState.idnResponse = ['MTA Inc.,Dr. PD,ABC,1.0.0']
+    mockTransportState.idnResponse = ['Uncommon Devices Inc.,Dr. PD,ABC,1.0.0']
     vi.stubGlobal('fetch', vi.fn(async () => buildFetchResponse([buildFirmwareRelease('1.0.1')])))
     mockUSB([createUSBDevice()])
     render(<RackView />)
@@ -2534,7 +2534,7 @@ describe('RackView', () => {
 
   it('uploads firmware after accepting the update prompt', async () => {
     saveRackDocument(buildHydratedRackDocument())
-    mockTransportState.idnResponse = ['MTA Inc.,Dr. PD,ABC,1.0.0']
+    mockTransportState.idnResponse = ['Uncommon Devices Inc.,Dr. PD,ABC,1.0.0']
     const image = buildMinimalFirmwareUf2()
     vi.stubGlobal(
       'fetch',
@@ -2565,7 +2565,7 @@ describe('RackView', () => {
 
   it('shows a recoverable failure state when firmware upload fails', async () => {
     saveRackDocument(buildHydratedRackDocument())
-    mockTransportState.idnResponse = ['MTA Inc.,Dr. PD,ABC,1.0.0']
+    mockTransportState.idnResponse = ['Uncommon Devices Inc.,Dr. PD,ABC,1.0.0']
     mockFirmwareUpdaterState.shouldFailUpdate = true
     const image = buildMinimalFirmwareUf2()
     vi.stubGlobal(
@@ -2858,7 +2858,7 @@ describe('RackView', () => {
 
   it('does not expose the retired automatic Get_PPS_Status sink behaviour', async () => {
     const user = userEvent.setup()
-    mockTransportState.idnResponse = ['MTA Inc.,Dr. PD,ABC,0.9.13']
+    mockTransportState.idnResponse = ['Uncommon Devices Inc.,Dr. PD,ABC,0.9.13']
     saveRackDocument(buildBoundHydratedRackDocument())
     mockUSB([createUSBDevice()])
     render(<RackView />)
@@ -3471,7 +3471,7 @@ describe('RackView', () => {
 
   it('disables Sink behaviour settings before firmware 0.9.13', async () => {
     const user = userEvent.setup()
-    mockTransportState.idnResponse = ['MTA Inc.,Dr. PD,ABC,0.9.12']
+    mockTransportState.idnResponse = ['Uncommon Devices Inc.,Dr. PD,ABC,0.9.12']
     saveRackDocument(buildBoundHydratedRackDocument())
     mockUSB([createUSBDevice()])
     render(<RackView />)
@@ -3608,7 +3608,7 @@ describe('RackView', () => {
       ...device,
       displayName: 'Marco',
     }))
-    mockTransportState.idnResponse = ['MTA Inc.,Dr. PD,ABC,1.0.1']
+    mockTransportState.idnResponse = ['Uncommon Devices Inc.,Dr. PD,ABC,1.0.1']
     saveRackDocument(document)
     mockUSB([createUSBDevice()])
     render(<RackView />)
@@ -3630,7 +3630,7 @@ describe('RackView', () => {
   })
 
   it('shows hardware version above firmware version in the paired device submenu', async () => {
-    mockTransportState.idnResponse = ['MTA Inc.,Dr. PD,ABC,1.0.1']
+    mockTransportState.idnResponse = ['Uncommon Devices Inc.,Dr. PD,ABC,1.0.1']
     mockTransportState.hardwareRevisionResponse = ['R2605-A']
     saveRackDocument(buildBoundHydratedRackDocument())
     mockUSB([createUSBDevice()])
@@ -3660,12 +3660,12 @@ describe('RackView', () => {
   })
 
   it('auto-connects the most recently connected paired device at startup', async () => {
-    mockTransportState.idnResponse = ['MTA Inc.,Dr. PD,,1.0']
+    mockTransportState.idnResponse = ['Uncommon Devices Inc.,Dr. PD,,1.0']
     saveRackDocument({
       pairedDevices: [
         {
-          id: 'com.mta.drpd:DRPD-TEST-001',
-          identifier: 'com.mta.drpd',
+          id: 'com.ucdevices.drpd:DRPD-TEST-001',
+          identifier: 'com.ucdevices.drpd',
           displayName: 'Dr. PD',
           vendorId: 0x2e8a,
           productId: 0x000a,
@@ -3674,8 +3674,8 @@ describe('RackView', () => {
           lastConnectedAtMs: 100,
         },
         {
-          id: 'com.mta.drpd:DRPD-TEST-002',
-          identifier: 'com.mta.drpd',
+          id: 'com.ucdevices.drpd:DRPD-TEST-002',
+          identifier: 'com.ucdevices.drpd',
           displayName: 'Dr. PD',
           vendorId: 0x2e8a,
           productId: 0x000a,
@@ -3693,14 +3693,14 @@ describe('RackView', () => {
   })
 
   it('does not auto-connect a plugged paired device when another device is already connected', async () => {
-    mockTransportState.idnResponse = ['MTA Inc.,Dr. PD,,1.0']
+    mockTransportState.idnResponse = ['Uncommon Devices Inc.,Dr. PD,,1.0']
     const firstDevice = createUSBDevice('DRPD-TEST-001')
     const secondDevice = createUSBDevice('DRPD-TEST-002')
     saveRackDocument({
       pairedDevices: [
         {
-          id: 'com.mta.drpd:DRPD-TEST-001',
-          identifier: 'com.mta.drpd',
+          id: 'com.ucdevices.drpd:DRPD-TEST-001',
+          identifier: 'com.ucdevices.drpd',
           displayName: 'Dr. PD',
           vendorId: 0x2e8a,
           productId: 0x000a,
@@ -3709,8 +3709,8 @@ describe('RackView', () => {
           lastConnectedAtMs: 100,
         },
         {
-          id: 'com.mta.drpd:DRPD-TEST-002',
-          identifier: 'com.mta.drpd',
+          id: 'com.ucdevices.drpd:DRPD-TEST-002',
+          identifier: 'com.ucdevices.drpd',
           displayName: 'Dr. PD',
           vendorId: 0x2e8a,
           productId: 0x000a,
@@ -3732,7 +3732,7 @@ describe('RackView', () => {
   })
 
   it('pairs an additional device without connecting it when another device is already active', async () => {
-    mockTransportState.idnResponse = ['MTA Inc.,Dr. PD,,1.0']
+    mockTransportState.idnResponse = ['Uncommon Devices Inc.,Dr. PD,,1.0']
     const firstDevice = createUSBDevice('DRPD-TEST-001')
     const secondDevice = createUSBDevice('DRPD-TEST-002')
     mockUSB([firstDevice, secondDevice])
@@ -3803,7 +3803,7 @@ describe('RackView', () => {
             devices: [
               {
                 id: 'device-1',
-                identifier: 'com.mta.drpd',
+                identifier: 'com.ucdevices.drpd',
                 displayName: 'Dr. PD',
                 vendorId: 0x2e8a,
                 productId: 0x000a,
@@ -3817,7 +3817,7 @@ describe('RackView', () => {
                 instruments: [
                   {
                     id: 'inst-1',
-                    instrumentIdentifier: 'com.mta.drpd.device-status-panel'
+                    instrumentIdentifier: 'com.ucdevices.drpd.device-status-panel'
                   }
                 ]
               }
@@ -3841,7 +3841,7 @@ describe('RackView', () => {
         pairedDevices: [
           {
             id: 'device-1',
-            identifier: 'com.mta.drpd',
+            identifier: 'com.ucdevices.drpd',
             displayName: 'Dr. PD',
             vendorId: 0x2e8a,
             productId: 0x000a,
@@ -3912,7 +3912,7 @@ describe('RackView', () => {
         pairedDevices: [
           {
             id: 'device-1',
-            identifier: 'com.mta.drpd',
+            identifier: 'com.ucdevices.drpd',
             displayName: 'Dr. PD',
             vendorId: 0x2e8a,
             productId: 0x000a,

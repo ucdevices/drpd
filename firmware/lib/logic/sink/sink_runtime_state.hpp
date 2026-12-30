@@ -1,6 +1,6 @@
 /**
  * @file sink_runtime_state.hpp
- * @copyright Copyright (c) 2026 MTA, Inc.
+ * @copyright Copyright (c) 2026 Uncommon Devices Inc.
  *
  * This header defines the mutable runtime state container for Sink policy.
  *

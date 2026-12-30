@@ -1,6 +1,6 @@
 /**
  * @file winusb.ts
- * @copyright Copyright (c) 2026 MTA, Inc.
+ * @copyright Copyright (c) 2026 Uncommon Devices Inc.
  *
  * Vendor-specific WinUSB transport used by DRPD on Windows-capable hosts.
  */

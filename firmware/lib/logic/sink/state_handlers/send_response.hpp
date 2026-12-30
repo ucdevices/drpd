@@ -1,6 +1,6 @@
 /**
  * @file send_response.hpp
- * @copyright Copyright (c) 2026 MTA, Inc.
+ * @copyright Copyright (c) 2026 Uncommon Devices Inc.
  *
  * Sink state for one-shot responses generated from PE_SNK_Ready.
  */

@@ -1,4 +1,4 @@
-# Copyright (c) 2025 MTA, Inc.
+# Copyright (c) 2025 Uncommon Devices Inc.
 #
 # This maps all the pins used by the system. It makes it easier to 
 # ensure that there are no accidental duplicates or overlaps.

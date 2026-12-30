@@ -1,6 +1,6 @@
 /**
  * @file transportProxy.ts
- * @copyright Copyright (c) 2026 MTA, Inc.
+ * @copyright Copyright (c) 2026 Uncommon Devices Inc.
  *
  * Worker-backed DRPD transport proxy that preserves DRPD USB request serialization.
  */

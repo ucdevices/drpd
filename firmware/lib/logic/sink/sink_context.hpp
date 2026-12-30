@@ -1,6 +1,6 @@
 /**
  * @file sink_context.hpp
- * @copyright Copyright (c) 2026 MTA, Inc.
+ * @copyright Copyright (c) 2026 Uncommon Devices Inc.
  *
  * This header defines `SinkContext`, the shared policy context consumed by all
  * Sink state handlers.

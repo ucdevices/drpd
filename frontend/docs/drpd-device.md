@@ -23,10 +23,10 @@ The DRPD device driver is implemented as a set of command groups that wrap SCPI 
 
 `DRPDDeviceDefinition` extends the base `Device` class and provides:
 
-- `identifier`: `com.mta.drpd`
+- `identifier`: `com.ucdevices.drpd`
 - `displayName`: `Dr. PD`
 - `usbSearch`: VID/PID (0x2E8A / 0x000A) and a USBTMC class filter
-- Optional verification via `*IDN?` (manufacturer `MTA Inc.`, model `Dr. PD`)
+- USB verification accepts `Dr. PD` from `Uncommon Devices Inc.` and earlier manufacturer names. The `*IDN?` model remains `Dr.PD`.
 
 `DRPDDeviceDefinition` implements `loadConfig` and `saveConfig` and uses `setStoredConfig` so configuration is re-applied on reconnect. It also caches the active driver instance so `connectDevice` and `disconnectDevice` can call into the driver to start/stop polling. Debug logging is disabled by default; call `driver.setDebugLoggingEnabled(true)` to enable it.
 

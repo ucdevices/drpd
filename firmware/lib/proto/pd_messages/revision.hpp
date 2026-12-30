@@ -1,6 +1,6 @@
 /**
  * @file revision.hpp
- * @copyright Copyright (c) 2026 MTA, Inc.
+ * @copyright Copyright (c) 2026 Uncommon Devices Inc.
  *
  * Revision Message Encapsulation
  *

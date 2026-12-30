@@ -1,6 +1,6 @@
 /**
  * @file sink_capabilities.hpp
- * @copyright Copyright (c) 2026 MTA, Inc.
+ * @copyright Copyright (c) 2026 Uncommon Devices Inc.
  *
  * Sink_Capabilities Message Encapsulation
  *

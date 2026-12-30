@@ -1,6 +1,6 @@
 /**
  * @file pdo.hpp
- * @copyright Copyright (c) 2025 MTA, Inc.
+ * @copyright Copyright (c) 2025 Uncommon Devices Inc.
  * 
  * USB Power Delivery Data Object (PDO) Base Class
  * 

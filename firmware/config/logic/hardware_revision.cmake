@@ -1,4 +1,4 @@
-# Copyright (c) 2026 MTA, Inc.
+# Copyright (c) 2026 Uncommon Devices Inc.
 #
 # Compile-time definitions for the HardwareRevisionConfig component
 

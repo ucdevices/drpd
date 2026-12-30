@@ -31,6 +31,17 @@ afterEach(() => {
 })
 
 describe('loadRackDocument', () => {
+  it('migrates legacy paired IDs without changing the user label', async () => {
+    const legacyId = 'com.mta.drpd:ABC'
+    window.localStorage.setItem('drpd:rack:document', JSON.stringify({
+      pairedDevices: [{ id: legacyId, identifier: 'com.mta.drpd', displayName: legacyId }],
+    }))
+    const document = await loadRackDocument()
+    expect(document.pairedDevices?.[0]).toMatchObject({
+      id: 'com.ucdevices.drpd:ABC', identifier: 'com.ucdevices.drpd', displayName: legacyId,
+    })
+  })
+
   it('creates a populated default rack without writing layout to storage', async () => {
     const document = await loadRackDocument()
 
@@ -38,17 +49,17 @@ describe('loadRackDocument', () => {
     expect(document.racks[0]?.rows[0]?.flex).toBe(0.3)
     expect(document.racks[0]?.rows[0]?.instruments).toEqual([
       expect.objectContaining({
-        instrumentIdentifier: 'com.mta.drpd.timestrip',
+        instrumentIdentifier: 'com.ucdevices.drpd.timestrip',
         flex: 100,
       }),
     ])
     expect(document.racks[0]?.rows[1]?.instruments).toEqual([
       expect.objectContaining({
-        instrumentIdentifier: 'com.mta.drpd.usbpd-log',
+        instrumentIdentifier: 'com.ucdevices.drpd.usbpd-log',
         flex: 3,
       }),
       expect.objectContaining({
-        instrumentIdentifier: 'com.mta.drpd.message-detail',
+        instrumentIdentifier: 'com.ucdevices.drpd.message-detail',
         flex: 1,
       }),
     ])
@@ -65,7 +76,7 @@ describe('loadRackDocument', () => {
           devices: [
             {
               id: 'device-1',
-              identifier: 'com.mta.drpd',
+              identifier: 'com.ucdevices.drpd',
               displayName: 'Dr. PD',
               vendorId: 0x2e8a,
               productId: 0x000a,
@@ -79,7 +90,7 @@ describe('loadRackDocument', () => {
               instruments: [
                 {
                   id: 'inst-1',
-                  instrumentIdentifier: 'com.mta.drpd.device-status-panel',
+                  instrumentIdentifier: 'com.ucdevices.drpd.device-status-panel',
                   deviceRecordId: 'device-1',
                 },
               ],
@@ -94,7 +105,7 @@ describe('loadRackDocument', () => {
     expect(document.pairedDevices).toEqual([
       expect.objectContaining({
         id: 'device-1',
-        identifier: 'com.mta.drpd',
+        identifier: 'com.ucdevices.drpd',
         serialNumber: 'DRPD-TEST-001',
       }),
     ])
@@ -120,7 +131,7 @@ describe('loadRackDocument', () => {
               instruments: [
                 {
                   id: 'inst-default-timestrip',
-                  instrumentIdentifier: 'com.mta.drpd.timestrip',
+                  instrumentIdentifier: 'com.ucdevices.drpd.timestrip',
                   flex: 77,
                   resizable: {
                     minHeight: '180px',
@@ -134,7 +145,7 @@ describe('loadRackDocument', () => {
               instruments: [
                 {
                   id: 'inst-log-from-old-layout',
-                  instrumentIdentifier: 'com.mta.drpd.usbpd-log',
+                  instrumentIdentifier: 'com.ucdevices.drpd.usbpd-log',
                   flex: 99,
                 },
               ],
@@ -156,7 +167,7 @@ describe('loadRackDocument', () => {
         instruments: [
           expect.objectContaining({
             id: 'inst-default-timestrip',
-            instrumentIdentifier: 'com.mta.drpd.timestrip',
+            instrumentIdentifier: 'com.ucdevices.drpd.timestrip',
             flex: 77,
           }),
         ],
@@ -172,7 +183,7 @@ describe('loadRackDocument', () => {
       pairedDevices: [
         {
           id: 'device-1',
-          identifier: 'com.mta.drpd',
+          identifier: 'com.ucdevices.drpd',
           displayName: 'Dr. PD',
           vendorId: 0x2e8a,
           productId: 0x000a,
@@ -190,7 +201,7 @@ describe('loadRackDocument', () => {
               instruments: [
                 {
                   id: 'inst-default-timestrip',
-                  instrumentIdentifier: 'com.mta.drpd.timestrip',
+                  instrumentIdentifier: 'com.ucdevices.drpd.timestrip',
                   flex: 80,
                   resizable: {
                     minHeight: '180px',

@@ -1,6 +1,6 @@
 /**
  * @file sink_public_interface.cpp
- * @copyright Copyright (c) 2026 MTA, Inc.
+ * @copyright Copyright (c) 2026 Uncommon Devices Inc.
  */
 
 #include "sink.hpp"

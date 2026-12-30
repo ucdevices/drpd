@@ -1,6 +1,6 @@
 /**
  * @file vbus_manager.hpp
- * @copyright Copyright (c) 2025 MTA, Inc.
+ * @copyright Copyright (c) 2025 Uncommon Devices Inc.
  * 
  * The VBusManager class manages the pass-through line for the
  * USB VBUS voltage, allowing it to be enabled or disabled.

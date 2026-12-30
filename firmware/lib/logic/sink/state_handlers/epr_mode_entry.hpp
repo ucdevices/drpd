@@ -1,6 +1,6 @@
 /**
  * @file epr_mode_entry.hpp
- * @copyright Copyright (c) 2026 MTA, Inc.
+ * @copyright Copyright (c) 2026 Uncommon Devices Inc.
  *
  * This handler implements the EPR mode entry handshake sequence.
  *
