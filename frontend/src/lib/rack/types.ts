@@ -59,6 +59,8 @@ export interface RackDeviceRecord {
   firmwareVersion?: string
   ///< Optional hardware revision reported by the device.
   hardwareRevision?: string
+  ///< Git revision of the firmware, including any local change marker.
+  firmwareBuild?: string
   ///< Optional USB product name.
   productName?: string
   ///< Unix timestamp in milliseconds for the most recent successful connection.

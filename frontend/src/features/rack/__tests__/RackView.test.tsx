@@ -130,6 +130,9 @@ vi.mock('../../../lib/transport/drpdUsb', () => {
           ? mockTransportState.idnResponse[0].split(',').map((part) => part.trim())
           : mockTransportState.idnResponse
       }
+      if (command === 'SYST:BUILD?') {
+        return ['abc12345-dirty']
+      }
       if (command === 'SYST:HW:REV?') {
         return mockTransportState.hardwareRevisionResponse
       }
@@ -3672,6 +3675,7 @@ describe('RackView', () => {
     const firmwareItem = await screen.findByRole('menuitem', {
       name: 'Firmware version: 1.0.1',
     })
+    expect(screen.getByRole('menuitem', { name: 'Firmware build: abc12345-dirty' })).toBeDisabled()
     expect(hardwareItem).toBeDisabled()
     expect(firmwareItem).toBeDisabled()
     expect(hardwareItem.compareDocumentPosition(firmwareItem) & Node.DOCUMENT_POSITION_FOLLOWING)

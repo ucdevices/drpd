@@ -5,9 +5,21 @@
  * DRPD system command group.
  */
 
+import { compareFirmwareVersions, parseFirmwareVersion } from '../../firmware/version'
 import type { DRPDTransport } from './transport'
 import { parseDeviceIdentity, parseErrorResponse, parseSingleBigInt, parseSingleInt, parseSingleNumber } from './parsers'
 import type { DeviceIdentity, MemoryUsage } from './types'
+
+const FIRST_BUILD_QUERY_VERSION = parseFirmwareVersion('1.0.0-beta.3')
+
+/** Avoid sending unrecognized queries to older firmware. */
+const supportsBuildQuery = (version: string): boolean => {
+  try {
+    return compareFirmwareVersions(parseFirmwareVersion(version), FIRST_BUILD_QUERY_VERSION) >= 0
+  } catch {
+    return false
+  }
+}
 
 /**
  * System command group for DRPD devices.
@@ -43,12 +55,22 @@ export class DRPDSystem {
         `[drpd.system] SYST:HW:REV? response=${hardwareRevisionResponse.join(' ')}`,
       )
       if (hardwareRevision) {
-        return { ...identity, hardwareRevision }
+        identity.hardwareRevision = hardwareRevision
       }
     } catch (error) {
       console.info(
         `[drpd.system] SYST:HW:REV? unavailable: ${error instanceof Error ? error.message : String(error)}`,
       )
+    }
+    if (supportsBuildQuery(identity.firmwareVersion)) {
+      try {
+        const [build] = await this.transport.queryText('SYST:BUILD?')
+        if (build?.trim()) {
+          identity.firmwareBuild = build.trim()
+        }
+      } catch (error) {
+        console.info('[drpd.system] SYST:BUILD? unavailable', error)
+      }
     }
     return identity
   }

@@ -6,6 +6,7 @@
 #include <hardware/structs/watchdog.h>
 #include <hardware/watchdog.h>
 #include "drpd_version.hpp"
+#include "drpd_build_id.hpp"
 #include "pico/unique_id.h"
 
 #include <t76/updater/boot_request.h>
@@ -59,6 +60,10 @@ void App::_querySystemTimestamp(const std::vector<T76::SCPI::ParameterValue> &pa
 
 void App::_querySystemHardwareRevision(const std::vector<T76::SCPI::ParameterValue> &params) {
     _sendTransportTextResponse(_hardwareRevisionConfig.revisionString());
+}
+
+void App::_querySystemBuild(const std::vector<T76::SCPI::ParameterValue> &) {
+    _sendTransportTextResponse(DRPD_BUILD_ID);
 }
 
 void App::_enterFirmwareUpdater(const std::vector<T76::SCPI::ParameterValue> &params) {

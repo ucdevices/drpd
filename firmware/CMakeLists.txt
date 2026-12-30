@@ -40,7 +40,7 @@ project(drpd-firmware C CXX ASM)
 # Initialise the Raspberry Pi Pico SDK
 pico_sdk_init()
 
-set(DRPD_FIRMWARE_VERSION "1.0.0-beta.2")
+set(DRPD_FIRMWARE_VERSION "1.0.0-beta.3")
 
 set(DRPD_PERSISTENT_CONFIG_FLASH_SIZE 4096)
 set(DRPD_STAGE3_BOOTLOADER_FLASH_SIZE 32768)
@@ -232,9 +232,15 @@ t76_add_stage3_updater_bootloader(drpd-stage3-bootloader
     PROGRAM_VERSION "${DRPD_FIRMWARE_VERSION}"
 )
 
-add_dependencies(drpd-firmware
-        GenerateSCPICommands
+add_custom_target(DrpdBuildId
+    COMMAND "${CMAKE_COMMAND}" "-DOUTPUT_HEADER=${CMAKE_CURRENT_BINARY_DIR}/generated/drpd_build_id.hpp"
+            -P "${CMAKE_CURRENT_SOURCE_DIR}/config/build_id.cmake"
+    WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+    BYPRODUCTS "${CMAKE_CURRENT_BINARY_DIR}/generated/drpd_build_id.hpp"
+    VERBATIM
 )
+add_dependencies(DrpdBuildId GenerateSCPICommands)
+add_dependencies(drpd-firmware DrpdBuildId)
 
 # Add the standard include files to the build
 target_include_directories(drpd-firmware PRIVATE
