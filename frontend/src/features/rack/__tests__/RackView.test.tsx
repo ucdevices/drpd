@@ -1,3 +1,4 @@
+import { webcrypto } from 'node:crypto'
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { vi, afterEach, beforeEach, describe, expect, it } from 'vitest'
@@ -427,23 +428,18 @@ const buildFetchResponse = (body: unknown, bytes?: Uint8Array): Response =>
     ok: true,
     status: 200,
     statusText: 'OK',
-    json: async () => body,
+    json: async () => ({ schemaVersion: 1, releases: body }),
     arrayBuffer: async () =>
       (bytes ? bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) : new ArrayBuffer(0)),
   }) as Response
 
-const buildFirmwareRelease = (tagName: string, prerelease = tagName.includes('-beta.')) => ({
-  tag_name: tagName,
-  draft: false,
-  prerelease,
-  assets: [
-    {
-      id: 42,
-      url: `https://api.github.com/repos/ucdevices/drpd/releases/assets/${tagName}`,
-      name: 'drpd-firmware-combined.uf2',
-      browser_download_url: `https://example.test/${tagName}/drpd-firmware-combined.uf2`,
-    },
-  ],
+const buildFirmwareRelease = (version: string) => ({
+  version,
+  prerelease: version.includes('-beta.'),
+  filename: 'drpd-firmware-combined.uf2',
+  size: 512,
+  // SHA-256 of buildMinimalFirmwareUf2().
+  sha256: 'f7fbb383a498b9ae3dda6269fd56c7c17a909c639043c8a9b72897021f9194dc',
 })
 
 const buildMinimalFirmwareUf2 = (): Uint8Array => {
@@ -2491,9 +2487,9 @@ describe('RackView', () => {
     expect(dialog).toHaveTextContent('Available')
     expect(dialog).toHaveTextContent('1.0.1')
     expect(fetchMock).toHaveBeenCalledWith(
-      'https://api.github.com/repos/ucdevices/drpd/releases',
+      'https://ucdevices.com/drpd/releases/manifest.json',
       expect.objectContaining({
-        headers: expect.objectContaining({ Accept: 'application/vnd.github+json' }),
+        cache: 'no-cache',
       }),
     )
   })
@@ -2532,15 +2528,37 @@ describe('RackView', () => {
     ])
   })
 
+  it('rejects a corrupt download before requesting the updater', async () => {
+    saveRackDocument(buildHydratedRackDocument())
+    mockTransportState.idnResponse = ['Uncommon Devices Inc.,Dr. PD,ABC,1.0.0']
+    vi.stubGlobal('crypto', webcrypto)
+    const image = buildMinimalFirmwareUf2()
+    image[32] ^= 1
+    vi.stubGlobal('fetch', vi.fn(async () => buildFetchResponse([buildFirmwareRelease('1.0.1')], image)))
+    mockUSB([createUSBDevice()])
+    render(<RackView />)
+    await pairNewDeviceFromMenu()
+    await userEvent.click(await screen.findByRole('button', { name: /upload firmware/i }))
+    expect(await screen.findByText(/SHA-256 mismatch/i)).toBeInTheDocument()
+    expect(mockTransportState.sentCommands).not.toContain('SYST:FIRM:UPD')
+    expect(mockFirmwareUpdaterState.openCount).toBe(0)
+
+    image[32] ^= 1
+    await userEvent.click(screen.getByRole('button', { name: /retry/i }))
+    expect(await screen.findByText(/firmware upload complete/i)).toBeInTheDocument()
+    expect(mockTransportState.sentCommands).toContain('SYST:FIRM:UPD')
+  })
+
   it('uploads firmware after accepting the update prompt', async () => {
     saveRackDocument(buildHydratedRackDocument())
     mockTransportState.idnResponse = ['Uncommon Devices Inc.,Dr. PD,ABC,1.0.0']
+    vi.stubGlobal('crypto', webcrypto)
     const image = buildMinimalFirmwareUf2()
     vi.stubGlobal(
       'fetch',
       vi.fn(async (input: unknown) => {
         const url = String(input)
-        if (url.includes('api.github.com')) {
+        if (url.endsWith('/manifest.json')) {
           return buildFetchResponse([buildFirmwareRelease('1.0.1')])
         }
         return buildFetchResponse({}, image)
@@ -2557,7 +2575,7 @@ describe('RackView', () => {
     expect(await screen.findByText(/do not disconnect the device/i)).toBeInTheDocument()
     expect(await screen.findByText(/firmware upload complete/i)).toBeInTheDocument()
     expect(fetch).toHaveBeenCalledWith(
-      'https://t76.org/drpd/releases/1.0.1/drpd-firmware-combined.uf2',
+      'https://ucdevices.com/drpd/releases/1.0.1/drpd-firmware-combined.uf2',
     )
     expect(mockFirmwareUpdaterState.interfaceNumber).toBe(0)
     expect(mockFirmwareUpdaterState.updateCount).toBe(1)
@@ -2567,12 +2585,13 @@ describe('RackView', () => {
     saveRackDocument(buildHydratedRackDocument())
     mockTransportState.idnResponse = ['Uncommon Devices Inc.,Dr. PD,ABC,1.0.0']
     mockFirmwareUpdaterState.shouldFailUpdate = true
+    vi.stubGlobal('crypto', webcrypto)
     const image = buildMinimalFirmwareUf2()
     vi.stubGlobal(
       'fetch',
       vi.fn(async (input: unknown) => {
         const url = String(input)
-        if (url.includes('api.github.com')) {
+        if (url.endsWith('/manifest.json')) {
           return buildFetchResponse([buildFirmwareRelease('1.0.1')])
         }
         return buildFetchResponse({}, image)

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import hashlib
 import json
 import math
 import re
@@ -36,8 +37,7 @@ DEFAULT_SETTLE_SECONDS = 2
 DEFAULT_START_VOLTAGE = 1
 DEFAULT_END_VOLTAGE = 19
 DEFAULT_FIRMWARE_CHANNEL = "production"
-DRPD_FIRMWARE_RELEASES_URL = "https://api.github.com/repos/T76-org/drpd/releases"
-DRPD_FIRMWARE_DOWNLOAD_BASE_URL = "https://t76.org/drpd/releases"
+DRPD_FIRMWARE_DOWNLOAD_BASE_URL = "https://ucdevices.com/drpd/releases"
 DRPD_FIRMWARE_ASSET_NAME = "drpd-firmware-combined.uf2"
 FIRMWARE_REENUMERATE_TIMEOUT_SECONDS = 15
 FIRMWARE_REENUMERATE_INTERVAL_SECONDS = 0.5
@@ -88,7 +88,8 @@ class FirmwareRelease:
     version_text: str
     channel: FirmwareChannel
     download_url: str
-    size: int | None
+    size: int
+    sha256: str
 
 
 FIRMWARE_VERSION_PATTERN = re.compile(
@@ -342,78 +343,37 @@ def _firmware_release_sort_key(
     )
 
 
-def _firmware_asset_from_release(
-    release: dict[str, Any],
-    version_text: str,
-) -> tuple[str, int | None] | None:
-    """Return the derived public firmware URL and GitHub asset size."""
-    assets = release.get("assets")
-    if not isinstance(assets, list):
-        return None
-
-    for asset in assets:
-        if not isinstance(asset, dict):
-            continue
-        if asset.get("name") != DRPD_FIRMWARE_ASSET_NAME:
-            continue
-        size = asset.get("size")
-        return (
-            f"{DRPD_FIRMWARE_DOWNLOAD_BASE_URL}/{version_text}/"
-            f"{DRPD_FIRMWARE_ASSET_NAME}",
-            size if isinstance(size, int) else None,
-        )
-    return None
-
-
-def normalize_github_firmware_releases(
-    releases: Sequence[dict[str, Any]],
-) -> list[FirmwareRelease]:
-    """Convert GitHub release API records into selectable firmware releases."""
-    normalized: list[FirmwareRelease] = []
-    for release in releases:
-        tag_name = release.get("tag_name")
-        if not isinstance(tag_name, str):
-            continue
-
-        if release.get("draft") is True:
-            print(f"Skipping draft firmware release {tag_name}")
-            continue
-
-        try:
-            version = parse_firmware_version(tag_name)
-        except ScriptError:
-            print(f"Skipping firmware release with invalid tag {tag_name}")
-            continue
-
-        prerelease = release.get("prerelease") is True
-        if prerelease and version.is_stable:
-            print(
-                f"Skipping prerelease firmware release with stable tag {tag_name}"
-            )
-            continue
-        if not prerelease and version.is_beta:
-            print(f"Skipping stable firmware release with beta tag {tag_name}")
-            continue
-
-        asset = _firmware_asset_from_release(release, version.text)
-        if asset is None:
-            print(
-                f"Skipping firmware release {version.text}; missing "
-                f"{DRPD_FIRMWARE_ASSET_NAME}"
-            )
-            continue
-
-        download_url, size = asset
-        normalized.append(
-            FirmwareRelease(
-                version=version,
-                version_text=version.text,
-                channel="beta" if prerelease else "production",
-                download_url=download_url,
-                size=size,
-            )
-        )
-    return normalized
+def parse_firmware_manifest(data: Any) -> list[FirmwareRelease]:
+    """Validate reviewed firmware metadata before choosing a release."""
+    if (not isinstance(data, dict) or data.get("schemaVersion") != 1
+            or not isinstance(data.get("releases"), list)):
+        raise ScriptError("Unsupported firmware manifest")
+    releases = []
+    seen = set()
+    for entry in data["releases"]:
+        if not isinstance(entry, dict) or not isinstance(entry.get("version"), str):
+            raise ScriptError("Missing firmware version")
+        version = parse_firmware_version(entry["version"])
+        size = entry.get("size")
+        digest = entry.get("sha256")
+        if (version.text != entry["version"] or version.text in seen
+                or entry.get("prerelease") is not version.is_beta
+                or entry.get("filename") != DRPD_FIRMWARE_ASSET_NAME
+                or type(size) is not int or not 0 < size <= 8 * 1024 * 1024
+                or size % 512 or not isinstance(digest, str)
+                or not re.fullmatch("[0-9a-f]{64}", digest)):
+            raise ScriptError(f"Invalid firmware metadata for {version.text}")
+        seen.add(version.text)
+        releases.append(FirmwareRelease(
+            version=version,
+            version_text=version.text,
+            channel="beta" if version.is_beta else "production",
+            download_url=(f"{DRPD_FIRMWARE_DOWNLOAD_BASE_URL}/{version.text}/"
+                          f"{DRPD_FIRMWARE_ASSET_NAME}"),
+            size=size,
+            sha256=digest,
+        ))
+    return releases
 
 
 def select_release_for_channel(
@@ -431,12 +391,12 @@ def select_release_for_channel(
     return max(eligible, key=_firmware_release_sort_key)
 
 
-def fetch_github_firmware_releases() -> list[dict[str, Any]]:
-    """Fetch DRPD firmware release metadata from GitHub."""
+def fetch_firmware_releases() -> list[FirmwareRelease]:
+    """Fetch DRPD firmware release metadata from UC Devices."""
     request = urllib.request.Request(
-        DRPD_FIRMWARE_RELEASES_URL,
+        f"{DRPD_FIRMWARE_DOWNLOAD_BASE_URL}/manifest.json",
         headers={
-            "Accept": "application/vnd.github+json",
+            "Accept": "application/json",
             "User-Agent": "drpd-vbus-calibration-script",
         },
     )
@@ -444,25 +404,19 @@ def fetch_github_firmware_releases() -> list[dict[str, Any]]:
         with urllib.request.urlopen(request, timeout=30) as response:
             data = response.read()
     except urllib.error.URLError as exc:
-        raise ScriptError(f"GitHub releases request failed: {exc}") from exc
+        raise ScriptError(f"Firmware manifest request failed: {exc}") from exc
 
     try:
         decoded = json.loads(data.decode("utf-8"))
     except json.JSONDecodeError as exc:
-        raise ScriptError("GitHub releases response was not valid JSON") from exc
+        raise ScriptError("Firmware manifest response was not valid JSON") from exc
 
-    if not isinstance(decoded, list):
-        raise ScriptError(
-            "GitHub releases response did not contain a release list"
-        )
-
-    return [release for release in decoded if isinstance(release, dict)]
+    return parse_firmware_manifest(decoded)
 
 
 def discover_latest_firmware_release(channel: FirmwareChannel) -> FirmwareRelease:
     """Discover the newest firmware release matching the requested channel."""
-    raw_releases = fetch_github_firmware_releases()
-    releases = normalize_github_firmware_releases(raw_releases)
+    releases = fetch_firmware_releases()
     release = select_release_for_channel(releases, channel)
     if release is None:
         raise ScriptError(f"No firmware release found for channel {channel}")
@@ -484,11 +438,12 @@ def download_firmware_release(
 
     if firmware_path.is_file():
         cached_size = firmware_path.stat().st_size
-        if release.size is None or cached_size == release.size:
+        if (cached_size == release.size
+                and hashlib.sha256(firmware_path.read_bytes()).hexdigest() == release.sha256):
             print(f"Using cached firmware: {firmware_path}")
             return firmware_path
         print(
-            f"Cached firmware size mismatch for {firmware_path}; "
+            f"Cached firmware integrity mismatch for {firmware_path}; "
             "downloading again."
         )
 
@@ -510,7 +465,7 @@ def download_firmware_release(
         raise ScriptError(f"Firmware download failed: {exc}") from exc
 
     downloaded_size = temp_path.stat().st_size
-    if release.size is not None and downloaded_size != release.size:
+    if downloaded_size != release.size:
         with suppress(OSError):
             temp_path.unlink()
         raise ScriptError(
@@ -518,6 +473,9 @@ def download_firmware_release(
             f"expected {release.size}, got {downloaded_size}"
         )
 
+    if hashlib.sha256(temp_path.read_bytes()).hexdigest() != release.sha256:
+        temp_path.unlink(missing_ok=True)
+        raise ScriptError("Downloaded firmware SHA-256 mismatch")
     temp_path.replace(firmware_path)
     print(f"Cached firmware: {firmware_path}")
     return firmware_path
