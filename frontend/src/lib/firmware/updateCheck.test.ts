@@ -1,24 +1,15 @@
 import { describe, expect, it } from 'vitest'
 
-import {
-  normalizeGitHubFirmwareReleases,
-  type GitHubRelease,
-} from './releases'
+import { parseFirmwareManifest } from './releases'
 import { checkForFirmwareUpdate } from './updateCheck'
 
-const asset = {
-  name: 'drpd-firmware-combined.uf2',
-  browser_download_url: 'https://example.test/drpd-firmware-combined.uf2',
-}
-
-const release = (tagName: string): GitHubRelease => ({
-  tag_name: tagName,
-  draft: false,
-  prerelease: tagName.includes('-beta.'),
-  assets: [asset],
+const releases = (...versions: string[]) => parseFirmwareManifest({
+  schemaVersion: 1,
+  releases: versions.map((version) => ({
+    version, prerelease: version.includes('-beta.'), filename: 'drpd-firmware-combined.uf2',
+    size: 512, sha256: '0'.repeat(64),
+  })),
 })
-
-const releases = (...tags: string[]) => normalizeGitHubFirmwareReleases(tags.map(release))
 
 describe('checkForFirmwareUpdate', () => {
   it('offers newest stable release to production users', () => {

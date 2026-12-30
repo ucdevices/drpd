@@ -2,174 +2,85 @@
  * @file releases.ts
  * @copyright Copyright (c) 2026 Uncommon Devices Inc.
  *
- * GitHub Releases normalization and channel-aware firmware selection.
+ * Validate the reviewed website manifest and verify downloads before USB handoff.
  */
-
-import {
-  compareFirmwareVersions,
-  parseFirmwareVersion,
-  type FirmwareVersion,
-} from './version'
+import { compareFirmwareVersions, parseFirmwareVersion, type FirmwareVersion } from './version'
+import { parseDRPDFirmwareUF2, DRPD_APPLICATION_FLASH_OFFSET_BYTES } from '../device/drpd/firmwareUpdate'
 
 export const DRPD_FIRMWARE_ASSET_NAME = 'drpd-firmware-combined.uf2'
-export const DRPD_FIRMWARE_DOWNLOAD_BASE_URL = 'https://t76.org/drpd/releases'
+// Website previews exercise their own manifest. Standalone builds use production.
+const releaseRoot = import.meta.env.BASE_URL === '/drpd/app/'
+  ? '/drpd/releases'
+  : 'https://ucdevices.com/drpd/releases'
 
 export type FirmwareUpdateChannel = 'production' | 'beta'
 
-export interface GitHubReleaseAsset {
-  id?: number
-  url?: string
-  name: string
-  browser_download_url: string
-  size?: number
-  content_type?: string
-}
-
-export interface GitHubRelease {
-  tag_name: string
-  draft: boolean
-  prerelease: boolean
-  name?: string | null
-  html_url?: string
-  assets?: GitHubReleaseAsset[]
-}
-
-export interface FirmwareReleaseAsset {
-  id?: number
-  name: string
-  downloadUrl: string
-  size?: number
-  contentType?: string
-}
-
 export interface FirmwareRelease {
-  tagName: string
-  releaseName?: string
-  releaseUrl?: string
   version: FirmwareVersion
   versionText: string
   channel: FirmwareUpdateChannel
-  asset: FirmwareReleaseAsset
+  asset: { downloadUrl: string; size: number; sha256: string }
 }
 
-export interface NormalizeGitHubFirmwareReleasesOptions {
-  log?: (message: string) => void
-}
-
-/**
- * Fetch all GitHub releases for a repository.
- */
-export const fetchGitHubReleases = async (
-  owner: string,
-  repo: string,
-  fetchImpl: typeof fetch = fetch,
-): Promise<GitHubRelease[]> => {
-  const response = await fetchImpl(`https://api.github.com/repos/${owner}/${repo}/releases`, {
-    headers: {
-      Accept: 'application/vnd.github+json',
-    },
-  })
-  if (!response.ok) {
-    throw new Error(`GitHub releases request failed: ${response.status} ${response.statusText}`)
+/** Reject ambiguous, malformed or misclassified releases before selecting a channel. */
+export const parseFirmwareManifest = (data: unknown): FirmwareRelease[] => {
+  if (!data || typeof data !== 'object' || !('schemaVersion' in data) || data.schemaVersion !== 1 ||
+      !('releases' in data) || !Array.isArray(data.releases)) {
+    throw new Error('Unsupported firmware manifest')
   }
-  return await response.json() as GitHubRelease[]
-}
-
-/**
- * Convert GitHub release API records into selectable firmware releases.
- */
-export const normalizeGitHubFirmwareReleases = (
-  releases: GitHubRelease[],
-  options: NormalizeGitHubFirmwareReleasesOptions = {},
-): FirmwareRelease[] => {
-  const normalized: FirmwareRelease[] = []
-  for (const release of releases) {
-    if (release.draft) {
-      options.log?.(`Skipping draft firmware release ${release.tag_name}`)
-      continue
+  const seen = new Set<string>()
+  return data.releases.map((entry) => {
+    if (typeof entry?.version !== 'string') throw new Error('Missing firmware version')
+    const version = parseFirmwareVersion(entry.version)
+    const { size, sha256 } = entry
+    if (entry.version !== version.text || seen.has(version.text) ||
+        entry.prerelease !== version.isBeta || entry.filename !== DRPD_FIRMWARE_ASSET_NAME ||
+        !Number.isSafeInteger(size) || size <= 0 || size > 8 * 1024 * 1024 || size % 512 !== 0 ||
+        typeof sha256 !== 'string' || !/^[0-9a-f]{64}$/.test(sha256)) {
+      throw new Error(`Invalid firmware manifest entry for ${version.text}`)
     }
-
-    let version: FirmwareVersion
-    try {
-      version = parseFirmwareVersion(release.tag_name)
-    } catch {
-      options.log?.(`Skipping firmware release with invalid tag ${release.tag_name}`)
-      continue
-    }
-
-    if (release.prerelease && !version.isBeta) {
-      options.log?.(`Skipping prerelease firmware release with stable tag ${release.tag_name}`)
-      continue
-    }
-    if (!release.prerelease && !version.isStable) {
-      options.log?.(`Skipping stable firmware release with beta tag ${release.tag_name}`)
-      continue
-    }
-
-    const asset = selectFirmwareAsset(release.assets ?? [], version.text)
-
-    normalized.push({
-      tagName: release.tag_name,
-      ...(release.name ? { releaseName: release.name } : {}),
-      ...(release.html_url ? { releaseUrl: release.html_url } : {}),
+    seen.add(version.text)
+    return {
       version,
       versionText: version.text,
-      channel: release.prerelease ? 'beta' : 'production',
-      asset,
-    })
-  }
-  return normalized
+      channel: version.isBeta ? 'beta' : 'production',
+      asset: { size, sha256, downloadUrl: `${releaseRoot}/${version.text}/${DRPD_FIRMWARE_ASSET_NAME}` },
+    }
+  })
 }
 
-/**
- * Select the newest firmware release eligible for an update channel.
- */
+/** Discover published versions, revalidating the catalog on each connection. */
+export const fetchFirmwareReleases = async (): Promise<FirmwareRelease[]> => {
+  const response = await fetch(`${releaseRoot}/manifest.json`, { cache: 'no-cache' })
+  if (!response.ok) throw new Error(`Firmware manifest request failed: ${response.status}`)
+  return parseFirmwareManifest(await response.json())
+}
+
+/** Verify the entire combined file, then check the application region before disconnecting. */
+export const downloadFirmwareAsset = async (asset: FirmwareRelease['asset']): Promise<Uint8Array> => {
+  const response = await fetch(asset.downloadUrl)
+  if (!response.ok) throw new Error(`Firmware download failed: ${response.status} ${response.statusText}`)
+  const buffer = await response.arrayBuffer()
+  if (buffer.byteLength !== asset.size) throw new Error('Firmware download size mismatch')
+  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', buffer))
+  const hex = Array.from(digest, (byte) => byte.toString(16).padStart(2, '0')).join('')
+  if (hex !== asset.sha256) throw new Error('Firmware SHA-256 mismatch')
+  const image = new Uint8Array(buffer)
+  const parsed = parseDRPDFirmwareUF2(image)
+  // Published images must also fit boards with 2 MiB flash and a final settings sector.
+  if (parsed.baseOffset !== DRPD_APPLICATION_FLASH_OFFSET_BYTES ||
+      parsed.baseOffset + parsed.totalLength > 2 * 1024 * 1024 - 4096) {
+    throw new Error('Firmware image does not fit the Dr. PD application region')
+  }
+  console.info(`[firmware-update] verified ${asset.downloadUrl} bytes=${asset.size} sha256=${hex}`)
+  return image
+}
+
+/** Select the newest firmware release eligible for an update channel. */
 export const selectReleaseForChannel = (
   releases: FirmwareRelease[],
   channel: FirmwareUpdateChannel,
 ): FirmwareRelease | null => {
-  const eligible = releases.filter((release) =>
-    channel === 'beta' ? true : release.channel === 'production',
-  )
-  if (eligible.length === 0) {
-    return null
-  }
-  return [...eligible].sort((left, right) =>
-    compareFirmwareVersions(right.version, left.version),
-  )[0]
-}
-
-/**
- * Select the firmware UF2 asset from a GitHub release.
- */
-export function selectFirmwareAsset(
-  assets: GitHubReleaseAsset[],
-  versionText: string,
-): FirmwareReleaseAsset
-export function selectFirmwareAsset(
-  assets: GitHubReleaseAsset[],
-  versionText?: undefined,
-): FirmwareReleaseAsset | null
-export function selectFirmwareAsset(
-  assets: GitHubReleaseAsset[],
-  versionText?: string,
-): FirmwareReleaseAsset | null {
-  const asset = assets.find((candidate) => candidate.name === DRPD_FIRMWARE_ASSET_NAME)
-  if (!asset) {
-    return versionText
-      ? {
-          name: DRPD_FIRMWARE_ASSET_NAME,
-          downloadUrl: `${DRPD_FIRMWARE_DOWNLOAD_BASE_URL}/${versionText}/${DRPD_FIRMWARE_ASSET_NAME}`,
-        }
-      : null
-  }
-  return {
-    ...(asset.id == null ? {} : { id: asset.id }),
-    name: asset.name,
-    downloadUrl: versionText
-      ? `${DRPD_FIRMWARE_DOWNLOAD_BASE_URL}/${versionText}/${DRPD_FIRMWARE_ASSET_NAME}`
-      : asset.browser_download_url,
-    ...(asset.size == null ? {} : { size: asset.size }),
-    ...(asset.content_type ? { contentType: asset.content_type } : {}),
-  }
+  const eligible = releases.filter((release) => channel === 'beta' || release.channel === 'production')
+  return eligible.sort((left, right) => compareFirmwareVersions(right.version, left.version))[0] ?? null
 }

@@ -27,32 +27,9 @@ Version parsing and comparison live in `src/lib/firmware/version.ts`.
 
 ## Release discovery
 
-The frontend fetches release metadata from GitHub Releases:
+The app reads `/drpd/releases/manifest.json` from the website hosting it. Standalone builds use `https://ucdevices.com/drpd/releases/manifest.json`. The website repository pins the reviewed manifest separately from the app revision and verifies each GitHub release asset during the build.
 
-`https://api.github.com/repos/ucdevices/drpd/releases`
-
-The updater does not use GitHub's latest-release endpoint because beta-channel selection needs all releases. Draft releases are ignored. Release tags are parsed as firmware versions; a leading `v` is accepted and normalized internally. Invalid tags are skipped with a console log.
-
-GitHub release classification:
-
-- `prerelease == false` means stable.
-- `prerelease == true` means beta.
-
-The release tag and GitHub `prerelease` flag must agree. A beta tag on a stable GitHub release, or a stable tag on a GitHub prerelease, is skipped.
-
-Release normalization and channel selection live in `src/lib/firmware/releases.ts`.
-
-## Firmware asset location
-
-The browser does not download the UF2 from GitHub Release asset URLs because those URLs do not provide the CORS behavior needed by the frontend. The UF2 download URL is derived from the normalized version:
-
-`https://t76.org/drpd/releases/<version>/drpd-firmware-combined.uf2`
-
-For example:
-
-`https://t76.org/drpd/releases/0.9.9/drpd-firmware-combined.uf2`
-
-The file at that URL must be the combined UF2 for the same release version.
+Schema version 1 lists each version without its leading `v`, the GitHub prerelease flag, publication time, filename, byte count and SHA-256 digest. The app rejects malformed entries, duplicate versions and disagreement between the beta suffix and prerelease flag. Download paths are derived from the validated version and fixed filename.
 
 ## Update channels
 
@@ -81,7 +58,7 @@ The decision flow is:
 
 1. Device connects.
 2. Frontend reads the connected device firmware version.
-3. Frontend fetches GitHub Releases metadata.
+3. Frontend revalidates the release manifest.
 4. Releases are normalized and filtered for the selected channel.
 5. The newest eligible release is compared against the installed device firmware.
 6. If the release is newer and not suppressed, the update prompt is shown.
@@ -105,7 +82,8 @@ Suppressed versions are stored through `src/lib/firmware/preferences.ts`.
 
 When the user accepts an update:
 
-1. The frontend downloads the UF2 from `https://t76.org/drpd/releases/<version>/drpd-firmware-combined.uf2`.
+1. The frontend downloads the UF2 from `https://ucdevices.com/drpd/releases/<version>/drpd-firmware-combined.uf2`.
+   It checks size, SHA-256, UF2 structure and application bounds before initiating USB handoff. A mismatch leaves the current connection active. The hash checks consistency with the website manifest and does not independently authenticate the publisher.
 2. The existing Rack device runtime is disconnected.
 3. The shared DRPD worker is reset before handoff so it cannot retain a WebUSB claim.
 4. The main thread opens a short-lived DRPD transport and sends `SYST:FIRM:UPD`.

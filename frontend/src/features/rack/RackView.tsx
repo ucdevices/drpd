@@ -37,11 +37,11 @@ import type {
 } from '../../lib/device'
 import {
   checkForFirmwareUpdate,
-  fetchGitHubReleases,
+  fetchFirmwareReleases,
   isFirmwareUpdatePromptSuppressed,
   loadFirmwareUpdateChannel,
   compareFirmwareVersions,
-  normalizeGitHubFirmwareReleases,
+  downloadFirmwareAsset,
   selectReleaseForChannel,
   parseFirmwareVersion,
   saveFirmwareUpdateChannel,
@@ -188,8 +188,6 @@ const GET_STATUS_SIDE_EFFECT_WARNING_SUPPRESSED_STORAGE_KEY =
 const CABLE_INQUIRIES_VISIBLE = false
 const isEventProducingInquiry = (definition: InquiryDefinition): boolean => definition.active
 const TIMESTRIP_INSTRUMENT_IDENTIFIER = 'com.ucdevices.drpd.timestrip'
-const FIRMWARE_RELEASE_OWNER = 'ucdevices'
-const FIRMWARE_RELEASE_REPO = 'drpd'
 const UPDATER_RECONNECT_TIMEOUT_MS = 10_000
 const UPDATER_RECONNECT_POLL_MS = 250
 const UPDATER_READ_TIMEOUT_MS = 15_000
@@ -1514,10 +1512,7 @@ export const RackView = ({
 
     console.info(`[firmware-update] installed=${normalizedInstalledFirmwareVersion}`)
     try {
-      const rawReleases = await fetchGitHubReleases(FIRMWARE_RELEASE_OWNER, FIRMWARE_RELEASE_REPO)
-      const releases = normalizeGitHubFirmwareReleases(rawReleases, {
-        log: (message) => console.info(`[firmware-update] ${message}`),
-      })
+      const releases = await fetchFirmwareReleases()
       const channel = firmwareUpdateChannelRef.current
       const candidate = selectReleaseForChannel(releases, channel)
       console.info(
@@ -2265,7 +2260,6 @@ export const RackView = ({
           serialNumber: connectedState.usbDevice.serialNumber ?? null,
           productName: connectedState.usbDevice.productName ?? null,
         }
-        updateFirmwarePromptState({ selectedDeviceInfo: selectedInfo })
 
         updateFirmwarePromptState({
           phase: 'downloading',
@@ -2274,7 +2268,7 @@ export const RackView = ({
           statusMessage: 'Downloading firmware...',
         })
         image = await downloadFirmwareAsset(prompt.targetRelease.asset)
-        updateFirmwarePromptState({ firmwareImage: image })
+        updateFirmwarePromptState({ selectedDeviceInfo: selectedInfo, firmwareImage: image })
 
         await disconnectDeviceRuntime(connectedState, deviceDefinitions)
         DRPDWorkerServiceClient.resetShared('firmware update handoff')
@@ -5374,14 +5368,6 @@ const describeUsbDevice = (device: USBDevice | SelectedDeviceInfo): string => {
   const product = device.productName ?? 'DRPD'
   const serial = device.serialNumber ?? 'unknown serial'
   return `${product} (${serial})`
-}
-
-const downloadFirmwareAsset = async (asset: FirmwareRelease['asset']): Promise<Uint8Array> => {
-  const response = await fetch(asset.downloadUrl)
-  if (!response.ok) {
-    throw new Error(`Firmware download failed: ${response.status} ${response.statusText}`)
-  }
-  return new Uint8Array(await response.arrayBuffer())
 }
 
 const requestFirmwareUpdater = async (device: USBDevice): Promise<void> => {
