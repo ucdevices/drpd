@@ -65,7 +65,7 @@ describe('App', () => {
     const safetyLink = within(dialog).getByRole('link', { name: 'safety guidelines' })
     expect(safetyLink).toHaveAttribute(
       'href',
-      'https://t76.org/drpd/docs/important-warnings',
+      'https://ucdevices.com/drpd/docs/important-warnings',
     )
     expect(safetyLink).toHaveAttribute(
       'target',
@@ -89,7 +89,7 @@ describe('App', () => {
     expect(within(dialog).getByText('3 of 3')).toBeInTheDocument()
     expect(within(dialog).getByRole('link', { name: 'user guide' })).toHaveAttribute(
       'href',
-      'https://t76.org/drpd/docs/',
+      'https://ucdevices.com/drpd/docs/',
     )
     expect(within(dialog).getByRole('link', { name: 'user guide' })).toHaveAttribute(
       'target',

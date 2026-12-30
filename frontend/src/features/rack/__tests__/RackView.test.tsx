@@ -439,7 +439,7 @@ const buildFirmwareRelease = (tagName: string, prerelease = tagName.includes('-b
   assets: [
     {
       id: 42,
-      url: `https://api.github.com/repos/T76-org/drpd/releases/assets/${tagName}`,
+      url: `https://api.github.com/repos/ucdevices/drpd/releases/assets/${tagName}`,
       name: 'drpd-firmware-combined.uf2',
       browser_download_url: `https://example.test/${tagName}/drpd-firmware-combined.uf2`,
     },
@@ -2491,7 +2491,7 @@ describe('RackView', () => {
     expect(dialog).toHaveTextContent('Available')
     expect(dialog).toHaveTextContent('1.0.1')
     expect(fetchMock).toHaveBeenCalledWith(
-      'https://api.github.com/repos/T76-org/drpd/releases',
+      'https://api.github.com/repos/ucdevices/drpd/releases',
       expect.objectContaining({
         headers: expect.objectContaining({ Accept: 'application/vnd.github+json' }),
       }),
@@ -2631,10 +2631,10 @@ describe('RackView', () => {
     await openApplicationSubmenu('Help')
     expect(screen.queryByRole('menuitem', { name: 'Keyboard shortcuts' })).not.toBeInTheDocument()
     await userEvent.click(await screen.findByRole('menuitem', { name: /User manual/ }))
-    expect(open).toHaveBeenCalledWith('https://t76.org/drpd/docs', '_blank', 'noopener,noreferrer')
+    expect(open).toHaveBeenCalledWith('https://ucdevices.com/drpd/docs', '_blank', 'noopener,noreferrer')
     open.mockClear()
     fireEvent.keyDown(document, { key: '?' })
-    expect(open).toHaveBeenCalledWith('https://t76.org/drpd/docs', '_blank', 'noopener,noreferrer')
+    expect(open).toHaveBeenCalledWith('https://ucdevices.com/drpd/docs', '_blank', 'noopener,noreferrer')
   })
 
   it('does not expose the removed layout shortcut in the Help menu', async () => {

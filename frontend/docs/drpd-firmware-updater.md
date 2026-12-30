@@ -29,7 +29,7 @@ Version parsing and comparison live in `src/lib/firmware/version.ts`.
 
 The frontend fetches release metadata from GitHub Releases:
 
-`https://api.github.com/repos/T76-org/drpd/releases`
+`https://api.github.com/repos/ucdevices/drpd/releases`
 
 The updater does not use GitHub's latest-release endpoint because beta-channel selection needs all releases. Draft releases are ignored. Release tags are parsed as firmware versions; a leading `v` is accepted and normalized internally. Invalid tags are skipped with a console log.
 

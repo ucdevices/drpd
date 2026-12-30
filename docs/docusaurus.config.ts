@@ -24,14 +24,14 @@ const config: Config = {
   },
 
   // Set the production url of your site here
-  url: 'https://t76-org.github.io',
+  url: 'https://ucdevices.com',
   // Set the /<baseUrl>/ pathname under which your site is served
   // For GitHub pages deployment, it is often '/<projectName>/'
   baseUrl: isProductionBuild ? '/drpd/docs/' : '/',
 
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
-  organizationName: 'T76-org', // Usually your GitHub org/user name.
+  organizationName: 'ucdevices', // Usually your GitHub org/user name.
   projectName: 'drpd', // Usually your repo name.
 
   onBrokenLinks: 'throw',
@@ -52,7 +52,7 @@ const config: Config = {
           sidebarPath: './sidebars.ts',
           routeBasePath: '/',
           editUrl:
-            'https://github.com/T76-org/drpd/tree/main/docs/',
+            'https://github.com/ucdevices/drpd/tree/main/docs/',
         },
         blog: {
           showReadingTime: true,
@@ -61,7 +61,7 @@ const config: Config = {
             xslt: true,
           },
           editUrl:
-            'https://github.com/T76-org/drpd/tree/main/docs/',
+            'https://github.com/ucdevices/drpd/tree/main/docs/',
           // Useful options to enforce blogging best practices
           onInlineTags: 'warn',
           onInlineAuthors: 'warn',
@@ -88,8 +88,9 @@ const config: Config = {
           position: 'left',
           label: 'Docs',
         },
+        {href: 'https://ucdevices.com/drpd/app/', label: 'Open app', position: 'right'},
         {
-          href: 'https://github.com/T76-org/drpd',
+          href: 'https://github.com/ucdevices/drpd',
           label: 'GitHub',
           position: 'right',
         },
@@ -112,7 +113,7 @@ const config: Config = {
           items: [
             {
               label: 'GitHub',
-              href: 'https://github.com/T76-org/drpd',
+              href: 'https://github.com/ucdevices/drpd',
             },
           ],
         },
