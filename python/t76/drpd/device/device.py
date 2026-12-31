@@ -15,8 +15,6 @@ import usb
 from t76.drpd.device.types import DeviceStatusFlags
 
 from ..message.bmc_sequence import BMCSequence, FirmwareCaptureEvent
-from ..message.header import Header
-from ..message import Message
 
 from .device_analog_monitor import DeviceAnalogMonitor
 from .device_capture import DeviceCapture
@@ -221,32 +219,6 @@ class Device:
         """
         logging.warning("Unregistering observer: %s", observer)
         self.events.unregister_event_observer(observer)
-
-    # Encoder commands
-
-    async def send_encoder_message(self, header: Header, message: Optional[Message] = None) -> None:
-        """
-        Send an encoded message using the device's encoder.
-
-        :param sop: The SOP block to use for the message.
-        :type sop: SOP
-        :param header: The header of the message.
-        :type header: Header
-        :param message: The message to send, if any.
-        :type message: Optional[Message]
-
-        :raises ValueError: If the message cannot be sent.
-        """
-        body: bytes = b''
-
-        if message is not None:
-            body = b''.join(m.to_bytes(4, 'little') for m in message.body)
-
-        payload = header.encode() + body
-
-        assert len(payload) > 0, "Payload must not be empty."
-
-        await self._internal.write_binary_and_check("EN:SE", payload)
 
     def __eq__(self, other: object) -> bool:
         if not isinstance(other, Device):

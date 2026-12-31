@@ -63,7 +63,7 @@ Click on the images below to view them in full size.
   </tr>
   <tr>
     <td width="270" align="left" valign="top"><sub>The <strong>Message Detail</strong> breaks down each message into its constituent fields, timing data, CRC checks, and specification references.</sub></td>
-    <td width="270" align="left" valign="top"><sub>In <strong>Sink Mode</strong>, Dr. PD can interrogate the source by sending arbitrary messages to it.</sub></td>
+    <td width="270" align="left" valign="top"><sub>In <strong>Sink Mode</strong>, Dr. PD can interrogate a source to retrieve its capabilities, operating status, manufacturer information, and other USB-PD data.</sub></td>
     <td width="270" align="left" valign="top"><sub><strong>Source debugging:</strong> Dr. PD can correlate protocol traffic, electrical activity, errors, and recovery attempts to help troubleshoot connectivity between sources and sinks.</sub></td>
   </tr>
   <tr>

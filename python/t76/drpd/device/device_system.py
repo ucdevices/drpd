@@ -151,6 +151,19 @@ class DeviceSystem:
         """
         await self._internal.write_ascii_and_check("*RST")
 
+    async def get_firmware_build(self) -> str:
+        """Query the firmware build identifier (since 1.0.0-beta.3).
+
+        Return the short Git hash, with a -dirty suffix for local changes,
+        or unknown if Git metadata was unavailable at build time.
+        """
+        result = await self._internal.query_ascii_values_and_check(
+            "SYST:BUILD?", DeviceInternal.parse_scpi_string
+        )
+        if not result or not result[0]:
+            raise ValueError("Failed to retrieve firmware build.")
+        return str(result[0])
+
     @alru_cache
     async def get_hardware_revision(self) -> str:
         """

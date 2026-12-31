@@ -2,8 +2,6 @@ import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 
-// This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
-
 const isProductionBuild = process.env.NODE_ENV === 'production';
 
 const config: Config = {
@@ -11,7 +9,6 @@ const config: Config = {
   tagline: 'Open-source USB Power Delivery analyzer and programmable sink',
   favicon: 'img/favicon.ico',
 
-  // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
   future: {
     v4: {
       removeLegacyPostBuildHeadAttribute: true,
@@ -23,22 +20,14 @@ const config: Config = {
     faster: false,
   },
 
-  // Set the production url of your site here
   url: 'https://ucdevices.com',
-  // Set the /<baseUrl>/ pathname under which your site is served
-  // For GitHub pages deployment, it is often '/<projectName>/'
   baseUrl: isProductionBuild ? '/drpd/docs/' : '/',
 
-  // GitHub pages deployment config.
-  // If you aren't using GitHub pages, you don't need these.
-  organizationName: 'ucdevices', // Usually your GitHub org/user name.
-  projectName: 'drpd', // Usually your repo name.
+  organizationName: 'ucdevices',
+  projectName: 'drpd',
 
   onBrokenLinks: 'throw',
 
-  // Even if you don't use internationalization, you can use this field to set
-  // useful metadata like html lang. For example, if your site is Chinese, you
-  // may want to replace "en" with "zh-Hans".
   i18n: {
     defaultLocale: 'en',
     locales: ['en'],
@@ -62,7 +51,6 @@ const config: Config = {
           },
           editUrl:
             'https://github.com/ucdevices/drpd/tree/main/docs/',
-          // Useful options to enforce blogging best practices
           onInlineTags: 'warn',
           onInlineAuthors: 'warn',
           onUntruncatedBlogPosts: 'warn',
@@ -98,26 +86,6 @@ const config: Config = {
     },
     footer: {
       style: 'dark',
-      links: [
-        {
-          title: 'Docs',
-          items: [
-            {
-              label: 'Introduction',
-              to: '/',
-            },
-          ],
-        },
-        {
-          title: 'More',
-          items: [
-            {
-              label: 'GitHub',
-              href: 'https://github.com/ucdevices/drpd',
-            },
-          ],
-        },
-      ],
       copyright: `Copyright © ${new Date().getFullYear()} Uncommon Devices Inc. Built with Docusaurus.`,
     },
     prism: {

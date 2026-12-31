@@ -1,91 +1,193 @@
 # Capturing USB-PD messages
 
-In either Observer or Sink mode, Dr. PD can capture and log USB-PD messages. This can be useful both for debugging purposes and to understand how a particular device behaves.
+In Observer or Sink mode, Dr. PD records USB-PD messages alongside VBUS voltage
+and current measurements. You can use the Message Log to follow a negotiation,
+mark the moment you changed the load and save the relevant messages for later.
 
 ## Setting up the capture
 
-You can turn capture on and off at any time by selecting **Capture → Enable Capture** or **Capture → Disable Capture** from the menu, or by pressing the `C` key on your keyboard.
+Choose **Capture → Enable Capture** or press `C`. To record the initial power
+negotiation, start the capture before the source and sink establish a connection.
 
-When capture is enabled, Dr. PD will log both analog VBUS information (voltage and current) and the decoded USB-PD messages, and correlate both so that you can visualize how messaging affects the power delivery.
+- **Sink mode:** Enable capture, then connect the source to Port 1.
+- **Observer mode:** Connect one device to Dr. PD, enable capture, then
+  connect the other device.
 
-Capture can remain on at all times, even when no device is connected to Dr. PD. When the capture buffer is full, the oldest data points will be overwritten by new ones.
+If everything is already connected, choose **Mode → Cycle USB Connection**
+or press `T` to disconnect and reconnect the devices electronically. This
+interrupts power delivery and starts a new negotiation.
 
-:::note
+Once you've recorded the exchange, choose **Capture → Disable Capture** or
+press `C` again. You can review the log with capture stopped.
 
-In Sink mode, if you want to capture what happens when you connect a device to Dr. PD, you should enable capture _before_ connecting the device. This way, you can capture the entire connection process, including the initial power negotiation.
+### Adjusting the capture buffer depth
 
-In Observer mode, you should connect one of the two devices, enable capture, and then connect the other device to complete the USB-PD connection.
+The buffer depth is the number of entries the Message Log keeps. Each message
+or event takes up one entry. By default, the log keeps the most recent
+**1,000,000 entries**. When the buffer fills, each new entry replaces the
+oldest one. A busy connection fills the buffer faster.
 
-In both modes, you can click on **Mode → Cycle USB Connection**, or press the `T` key, to simulate a physical disconnection and reconnection of the devices. This can be useful to trigger a new USB-PD negotiation, and to capture the messages that are exchanged during the connection process.
+1. Click **Configure** in the Message Log header.
+2. Under **Buffer size**, set **Max messages** to a whole number from
+   **100** to **1,000,000**.
+3. Click **Apply** to save the setting for this Dr. PD.
 
-:::
+This setting controls the Message Log. Analog samples have a separate limit.
+If you need to keep the initial negotiation, stop capture once you've
+recorded the exchange you want to examine.
+
+## Reading the capture timeline
+
+The Message Log lists USB-PD messages and events in chronological order.
+Events include marks you add yourself and notifications from Dr. PD. For
+example, a connection notification can help you find the first message
+after you plugged in a cable.
+
+| Entry | What it records |
+| --- | --- |
+| USB-PD message | A transmission on the CC line, including messages with a CRC or decoding error. |
+| Capture status | Capture turned on or off. |
+| Connection status | Dr. PD detected a source, established a connection or detected a disconnection. |
+| Mode change | Dr. PD switched to Disabled, Observer, Sink or Cable Test mode. |
+| Manual marker | A point you marked during capture or while reviewing the log. |
+| Inquiry result | A mark the app adds to summarize an inquiry, such as a request for battery status or a cable survey. |
+| Sync trigger | A trigger event on the SYNC interface. |
+| Overvoltage protection (OVP) | The measured voltage exceeded the configured threshold and protection tripped. |
+| Overcurrent protection (OCP) | The measured current exceeded the configured threshold and protection tripped. |
+| Sink warning | A warning from Dr. PD while operating as a sink. |
+| Sink error | An error Dr. PD encountered while operating as a sink. |
+| Other firmware notification | An event the app doesn't recognize by type. The log shows the event number and the text supplied by the firmware. |
+
+Flags and comments belong to existing entries. Adding one doesn't create
+another row in the timeline.
 
 ## Viewing the captured messages
 
-Captured messages are displayed in the Message Log panel. The log shows:
+Click a message in the **Message Log** to open it in **Message Detail**.
+You'll see the raw data, decoded fields and any errors or warnings. Hover
+over a field to see how Dr. PD interprets it.
 
-- The timestamp of each message, referenced to the wall clock of your computer.
-- The duration of the message in microseconds.
-- The the time difference, again in microseconds, between the current message and the previous one (Δt). This can be useful to understand the timing of messages and identify any delays or gaps in communication.
-- The USB-PD ID of the message. This is a unique, three-bit identifier that is incremented for each new message, and can be used to track the sequence of messages in a conversation.
-- The type of message, which can be either a USB-PD control message (e.g. GoodCRC, Accept, etc.) or a data message (e.g. Source Capabilities, Request, etc.).
-- The sender (Source or Sink) of the message.
-- The receiver (Source or Sink) of the message.
-- The Start-of-Packet (SOP) type, which indicates the type of USB-PD communication (e.g. SOP, SOP', etc.).
-- Whether the message has a valid CRC32 checksum.
+For example, to find out which power contract a sink requested, look for
+the source's `Source_Capabilities` message, then select the sink's `Request`.
+Compare the object position in the request with the corresponding entry in
+the source's list of power data objects (PDOs). Look for `Accept` and
+`PS_RDY` from the source to see whether it accepted the request and
+signalled that power was ready.
 
-If you select one of the messages in the log, you can see a detailed breakdown of its contents in the Message Detail panel. This includes the raw message data, the decoded fields of the message, and any errors or warnings associated with it. The Message Detail view contains a lot of information, and can be overwhelming at first, but it can be very useful to understand the inner workings of USB-PD communication and to debug any issues that may arise. Most of the fields in the Message Detail provide a tooltip with an explanation of their meaning and how they are decoded from the raw message data.
+| Log field | What it tells you |
+| --- | --- |
+| Wall time | When the message was captured, using your computer's clock. |
+| Length | How long the message took to transmit, in microseconds. |
+| Δt | The gap from the end of the previous message to the start of this one, in microseconds. |
+| ID | The three-bit USB-PD message ID. It wraps from 7 to 0, so several messages in a capture can have the same ID. |
+| Message type | The control, data or extended message being exchanged. |
+| Sender and receiver | Which participants exchanged the message. |
+| SOP | The start-of-packet type, such as SOP for communication between the two ports or SOP′ for communication with a cable plug. |
+| CRC | Whether the message passed the CRC32 integrity check. |
 
 ## Configuring the message log
 
-Clicking the **Configure** button in the Message Log panel header will open a dialog where you can configure the fields that are shown in the message log table. You can also resize the various columns in the log by dragging their edges, and the software will remember your preferences for the next time you open it. This can be useful to focus on the specific information that is relevant to your analysis, and to hide any fields that you find less useful.
+Click **Configure** in the Message Log header to choose which columns to
+display. Drag a column edge to resize it. The app remembers your layout.
+Choose **Capture → Restore Table Layout** to return to the default columns
+and widths.
 
-You can quickly restore the table to its default configuration by clicking on the **Capture → Restore Table Layout** menu item.
+To change how many entries the log keeps, see
+[Adjusting the capture buffer depth](#adjusting-the-capture-buffer-depth).
 
-:::note[Adjusting capture duration]
-The configuration dialog controls how many captured message and event rows the
-Message Log retains, up to 1,000,000. This count does not control the separate
-analog-sample retention limit. Because USB-PD traffic rates vary, a retained
-message count does not correspond to a fixed capture duration. Larger limits
-use more storage and may affect performance.
-:::
+## Selecting messages
+
+Click a row in the Message Log before using a keyboard shortcut.
+
+| To select | Action |
+| --- | --- |
+| One row | Click the row. |
+| A range | Click the first row, then Shift-click the last. |
+| Individual rows | Ctrl-click each row, or Command-click on macOS. Repeat to deselect a row. |
+| All rows in the current view | Press `Ctrl+A` or `Command+A` on macOS. This includes rows outside the visible part of the table. |
+
+If a filter is active, **Select All** selects only the rows that pass the
+filter. Apply your filters first, then make your selection.
+
+## Adding manual markers
+
+To mark something you did on the bench, such as switching on an electronic
+load, choose **Capture → Add marker after latest entry** or press `M`.
+You can also add a marker while reviewing a capture. Select one row, then
+choose **Capture → Insert marker after selected message** or **Insert marker
+after selected event**.
+
+## Flagging messages and adding comments
+
+You can flag a message or marker and add a comment to it. For example, you
+can flag a rejected request and add a comment identifying the charger and
+cable you were testing.
+
+1. Select a single message or manual marker.
+2. Choose **Capture → Flag message** or **Capture → Flag mark**. Choose
+   **Unflag message** or **Unflag mark** to remove the flag.
+3. Choose **Capture → Add comment**, enter your note and click **Save**.
+4. To revise a note, choose **Capture → Edit comment**. From there you can
+   save your changes or choose **Delete Comment** and confirm.
 
 ## Filtering messages
 
-Some captures can be very long and contain a lot of messages, which can make it
-difficult to find the specific messages you are interested in. Select
-**Capture → Filter...**, or press `F`, to filter by message type, sender,
-receiver, SOP type, CRC validity, or flagged state. The filter dialog also
-contains the **Hide GoodCRC Messages** control. Filtering changes the working
-view without deleting captured rows.
+Choose **Capture → Filter...** or press `F`. You can filter by message type,
+sender, receiver, SOP type, CRC validity and flagged state. Filtering hides
+rows without deleting them.
 
-:::note[Hiding GoodCRC messages]
-GoodCRC messages are control messages that are sent by the receiver to acknowledge the receipt of a message. They are very common in USB-PD communication, and can clutter the log if you are not interested in them. You can choose to hide GoodCRC messages from the log by clicking on **Capture → Hide GoodCRC Messages**, or by pressing the `G` key. This will make it easier to focus on the more relevant messages in the capture.
-:::
+For example, to review just the entries you flagged, leave **Flagged**
+selected and clear **Unflagged**, then click **Apply**. To return to the
+full log, reopen the filter dialog, click **Restore defaults**, then **Apply**.
 
-## Logging events
-
-Dr. PD injects _events_ in the message log when certain conditions occur during a capture. These include starting or stopping a capture, changes in the connection state, and overvoltage/overprotection triggers. These events are marked with a different color in the log, and can be used to correlate changes in the connection state or power delivery with the messages being exchanged between the devices.
-
-:::note[Adding manual markers]
-You can add a “Manual Marker” event to the log by clicking on **Capture → Add marker**, or by pressing the `M` key. This can be useful to mark a specific point in the capture, for example when you perform a specific action on the device, or when you want to highlight a particular message or sequence of messages.
-:::
-
-## Clearing the log
-
-You can clear the message buffer at any time by clicking on **Capture → Clear Log**, or by pressing the `X` key.
+For a clearer view of a power negotiation, choose **Capture → Hide GoodCRC
+Messages** or press `G`. This hides the acknowledgements that normally follow
+each message. Press `G` again to show them when checking whether a message
+was acknowledged.
 
 ## Exporting a capture
 
-You can export any selected messages from the log to either CSV or JSON files by selecting **Capture → Export Selected → CSV...** or **Capture → Export Selected → JSON...**. This can be useful to analyze the captured messages in other tools, or to share them with others for debugging purposes.
+**Export Selected** saves the rows you select. To save the full message log,
+stop capture, restore the default filters and make sure GoodCRC messages
+are visible. Click a row and press `Ctrl+A` or `Command+A`. To save just one
+exchange, select its first row and Shift-click its last row instead.
 
-The two export formats serve different purposes:
+Choose **Capture → Export Selected**, then **JSON...** or **CSV...**.
 
-- CSV uses a fixed export schema: Type, Wall time, Length, Δt, ID, Message type,
-  Sender, Receiver, SOP, CRC32, Valid, and Message Summary. It does not change
-  when you configure which columns are visible in the Message Log. Use it for
-  spreadsheet analysis and compact sharing.
-- JSON preserves the selected stored capture rows, including raw capture data,
-  parse errors, flags, comments, and timestamps. The app can re-import this
-  format and decode the raw messages again. It does not contain the complete
-  expanded field tree or every warning shown by Message Detail.
+:::note[Which format should I use?]
+Choose **JSON** to reopen the capture in Dr. PD or share it with support.
+It preserves the raw messages, timestamps, parse errors, flags and comments.
+Dr. PD decodes the messages again when you import the file.
+
+Choose **CSV** to work with the data in a spreadsheet. For example, you
+can sort by Δt to find the longest gaps between messages or count how
+often a source rejected a request. Dr. PD can only import JSON files.
+:::
+
+CSV uses the same columns regardless of your Message Log layout. It includes
+Type, Wall time, Length, Δt, ID, Message type, Sender, Receiver, SOP, CRC32,
+Valid and Message Summary.
+
+## Importing a capture
+
+:::danger[Importing a capture replaces the current log]
+Importing a JSON file permanently deletes all messages, events and analog
+samples in the current log, including rows hidden by filters. Export any
+messages you want to keep first. If you still need the analog waveforms,
+finish reviewing them before importing.
+:::
+
+1. Stop capture and choose **Capture → Import JSON...**.
+2. Drop a Dr. PD JSON export into the dialog or click **choose file** to
+   browse for it. Check the filename and click **Import**.
+3. In **Replace log contents?**, choose **Erase and import** to proceed or
+   **Cancel** to go back.
+4. Select a message in the imported log to inspect it in **Message Detail**.
+   You can filter the rows and review saved flags and comments as you would
+   with a live capture.
+
+## Clearing the log
+
+Choose **Capture → Clear Log** or press `X`. Click **Clear** to permanently
+delete the logged messages, events and analog samples. If you only want to
+stop recording, use **Disable Capture** instead.

@@ -69,7 +69,7 @@ drpd --version
 drpd --help
 ```
 
-Confirm the PyPI project page shows the expected version, AGPL-3.0-only
+Confirm the PyPI project page shows the expected version, AGPL-3.0-or-later
 license, Python requirement, README, links, wheel, and source distribution.
 Remove the WIP warning from the installation documentation after the first
 release is verified.

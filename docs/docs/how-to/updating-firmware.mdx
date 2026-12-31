@@ -1,0 +1,87 @@
+---
+sidebar_position: 7
+---
+
+# Updating Dr. PD's firmware
+
+The control software checks for new firmware
+when you connect Dr. PD. If it finds an update, it shows the **Installed** and
+**Available** versions. You decide when to install it.
+
+## Check the installed version and build
+
+Open **Device** and select your connected Dr. PD by name. The submenu shows
+**Firmware version** and **Firmware build**.
+
+The firmware version identifies the release. The build identifies the exact
+revision of the source code used to compile it. Include both values when
+requesting support.
+
+## Choose an update channel
+
+Under **Device**, select your Dr. PD and open **Update channel**.
+
+- **Production** (default) offers stable releases only.
+- **Beta** offers the newest release, whether it's a beta or a stable version.
+
+:::warning[Beta firmware]
+Beta releases may contain bugs that cause Dr. PD to behave unexpectedly or
+interrupt a test. Choose **Production** if you rely on Dr. PD for routine testing.
+:::
+
+The control software saves one update channel for all Dr. PD devices you
+connect to this site in the same browser profile.
+
+Switching back to **Production** leaves the installed firmware in place.
+You'll get a prompt when a newer stable version is available.
+
+## Check again or postpone an update
+
+Open **Device**, select your connected Dr. PD and choose **Update firmware...**.
+The app checks the selected channel, including any release you previously
+skipped. If an update is available, you can review it before uploading.
+Checking for updates leaves the installed firmware unchanged.
+
+If you want to finish a test before updating, choose **Not Now**. To skip
+that release, select **Do not ask again for this version** before choosing
+**Not Now**. This hides the automatic prompt for that exact version in this browser,
+even after you reconnect. Later versions can still trigger a prompt.
+
+## Install the update
+
+Finish your test and export any captures you want to keep. The update
+interrupts the connection to Dr. PD and restarts the device.
+
+:::warning
+Keep the USB cable connected and the control software open throughout the
+update. Do not refresh the page or close the tab during the upload.
+:::
+
+1. Compare **Installed** and **Available**, then select **Upload Firmware**.
+2. The app downloads and verifies the firmware before switching Dr. PD into
+   update mode. The normal device connection disappears briefly while the
+   app waits for the updater. Wait for the upload progress bar to finish.
+3. When you see **Firmware upload complete**, select **Done** and let Dr. PD
+   restart. If it doesn't reconnect automatically, choose **Connect** from
+   your device's submenu.
+4. Open **Device**, select your Dr. PD and confirm that **Firmware version**
+   matches the version offered in the dialog.
+
+## If the update doesn't finish
+
+- **No prompt appears.** Check your internet connection, the installed version
+  and the selected channel. Choose **Update firmware...** to check
+  again and see the result, even if you previously skipped the release.
+- **The dialog says “Firmware update failed.”** Copy the error message. If
+  the download or verification failed, the app hasn't switched Dr. PD into
+  update mode yet. Check your internet connection and select **Retry**.
+  If the upload failed after Dr. PD entered update mode, keep the device
+  connected and select **Retry** in the same dialog.
+- **The update was interrupted or Dr. PD hasn't reconnected.** If the dialog
+  is gone, check whether Dr. PD appears in the **Device** menu and try
+  **Connect**. If it connects, verify the firmware version before trying
+  another update. If it doesn't, follow the
+  [computer connection checks](../troubleshooting/computer-connection.mdx).
+  If Dr. PD still appears only as an updater or retries fail,
+  [contact support](../troubleshooting/diagnostics-and-support.mdx) with
+  the error and the last step you reached.

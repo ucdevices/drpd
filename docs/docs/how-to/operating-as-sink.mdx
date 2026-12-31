@@ -48,15 +48,47 @@ In addition to the protection mechanisms implemented by your source device, Dr. 
 
 ## Using PPS and AVS contracts
 
-The USB-PD protocol includes some special types of power contracts that allow for more granular control over the voltage and current levels, which can be useful for testing sources that support these contracts:
+If your source supports Programmable Power Supply (PPS) or Adjustable Voltage
+Supply (AVS), you can request a voltage within a range. For example, you could
+test a charger at 12.5 V even if it doesn't offer a fixed 12.5 V contract.
 
-- PPS (Programmable Power Supply) contracts allow the sink to request specific voltage and current levels within a certain range, which can be useful for testing sources that support PPS and for avoiding triggering the protection mechanisms of the source when drawing power at higher levels.
-- AVS (Adjustable Voltage Supply) contracts similarly allow the sink to request specific voltage levels within a certain range, but they are designed for higher voltage levels (up to 48V) and are typically used for applications like USB-PD power delivery to laptops and other high-power devices.
+| Contract | What you can request | Voltage step | Current step |
+| --- | --- | --- | --- |
+| **SPR PPS** | Output voltage and a programmable current limit | 20 mV | 50 mA |
+| **SPR AVS** | Output voltage and operating current in the Standard Power Range | 100 mV | 50 mA |
+| **EPR AVS** | Output voltage and operating current in the Extended Power Range | 100 mV | 50 mA |
 
-Dr. PD is fully compatible with both PPS and AVS. If your source supports PPS or AVS contracts, you can use them to test the source's behavior under different voltage and current conditions, and to perform energy measurements at different power levels without triggering the source's protection mechanisms.
+### Request a voltage
 
-:::tip[Requesting PPS status information]
-With an active PPS contract, select **Mode → Sink behaviour → Send inquiry to source → Get PPS status** to request the voltage, current, and operating status reported by the attached Source. This sends one explicit `Get_PPS_Status` inquiry.
+1. In Sink mode, choose **Mode → Choose power contract...**. For EPR AVS,
+   [enable EPR support](#enabling-support-for-epr) first.
+2. Select an **SPR PPS**, **SPR AVS** or **EPR AVS** entry from the list of
+   power data objects (PDOs) advertised by the source.
+3. Enter **Voltage** first, then **Current**. Check the current range again
+   whenever you change the voltage.
+   - **SPR AVS** lists two current limits. Use the first up to and including
+     15 V and the second above 15 V. For example, moving from 15.0 V to
+     15.1 V can change how much current you can request.
+   - **EPR AVS** lists a maximum power in watts. Dr. PD also caps the current
+     at the value available at the top of the voltage range. For example,
+     a 140 W PDO with a maximum voltage of 28 V allows up to 5 A, even if
+     you select a lower voltage.
+4. Click **Set PDO**. Check the negotiated contract and the measured VBUS
+   voltage before applying a load.
+
+:::note[Drawing current]
+In Sink mode, Dr. PD simply negotiates the contract you request—including
+its current rating—with the source. To actually draw current, you need to
+connect a load, such as a programmable DC electronic load or another device,
+to the banana connectors.
+:::
+
+:::warning[AVS operating current]
+With AVS, requesting an operating current simply tells the source how much
+current the load needs. It does not set a programmable current limit to
+protect your load. If your load draws more than the requested current, the
+source may terminate the contract and disconnect your load, but this
+behaviour is not guaranteed.
 :::
 
 ## Enabling support for EPR

@@ -122,5 +122,5 @@ python -m pytest t76/drpd/tests/ -v --tb=short
 ## License
 
 The `t76` Python package is licensed under the GNU Affero General Public
-License v3.0 only (`AGPL-3.0-only`). Source is available from the
+License v3.0 or later (`AGPL-3.0-or-later`). Source is available from the
 [T76-org/drpd repository](https://github.com/T76-org/drpd).
