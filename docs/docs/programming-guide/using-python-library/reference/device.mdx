@@ -212,7 +212,6 @@ Represents a DRPD device connected via USB over USBTMC.
 | `disconnect` | `async def disconnect(self) -> None` | Disconnect from the device and clean up event handling. |
 | `register_event_observer` | `def register_event_observer(self, observer: DeviceEvents.EventObserver) -> None` | Register an observer to be notified of events. |
 | `unregister_event_observer` | `def unregister_event_observer(self, observer: DeviceEvents.EventObserver) -> None` | Unregister an observer from receiving event notifications. |
-| `send_encoder_message` | `async def send_encoder_message(self, header: Header, message: Optional[Message] = None) -> None` | Send an encoded message using the device's encoder. |
 
 
 ## `t76.drpd.device.device_analog_monitor`
@@ -881,6 +880,7 @@ Represents the system-related commands for a DRPD device.
 | --- | --- | --- |
 | `identify` | `async def identify(self) -> DeviceInfo` | Identify the device. |
 | `reset` | `async def reset(self) -> None` | Reset the instrument to its power-on state. |
+| `get_firmware_build` | `async def get_firmware_build(self) -> str` | Query the firmware build identifier (since 1.0.0-beta.3). |
 | `get_hardware_revision` | `async def get_hardware_revision(self) -> str` | Query the detected hardware revision. |
 | `enter_firmware_updater` | `async def enter_firmware_updater(self) -> None` | Reboot into the resident firmware updater bootloader. |
 | `get_memory_usage` | `async def get_memory_usage(self) -> MemoryUsage` | Get the memory usage of the device. |

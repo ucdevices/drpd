@@ -8,7 +8,7 @@ version = "0.9.19"
 description = "Python API, USB-PD decoding tools, and terminal application for Dr. PD devices"
 readme = "README.md"
 requires-python = ">=3.11"
-license = "AGPL-3.0-only"
+license = "AGPL-3.0-or-later"
 license-files = ["LICENSE"]
 authors = [
     {name = "T76.org", email = "info@t76.org"}

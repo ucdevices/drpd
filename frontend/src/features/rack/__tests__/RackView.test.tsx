@@ -2512,6 +2512,44 @@ describe('RackView', () => {
     expect(screen.queryByRole('dialog', { name: /firmware update available/i })).not.toBeInTheDocument()
   })
 
+  it('manually checks for skipped firmware without starting an upload', async () => {
+    saveRackDocument(buildHydratedRackDocument())
+    mockTransportState.idnResponse = ['Uncommon Devices Inc.,Dr. PD,ABC,1.0.0']
+    const key = 'drpd:firmware-update:suppressed-versions'
+    window.localStorage.setItem(key, JSON.stringify(['1.0.1']))
+    const fetchMock = vi.fn(async () => buildFetchResponse([buildFirmwareRelease('1.0.1')]))
+    vi.stubGlobal('fetch', fetchMock)
+    mockUSB([createUSBDevice()])
+    render(<RackView />)
+    await pairNewDeviceFromMenu()
+    await waitFor(() => expect(fetchMock).toHaveBeenCalled())
+    await openPairedDeviceSubmenu(/dr\. pd/i)
+    fetchMock.mockClear()
+    await userEvent.click(screen.getByRole('menuitem', { name: /update firmware/i }))
+    expect(await screen.findByRole('dialog', { name: /firmware update available/i })).toBeInTheDocument()
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    expect(window.localStorage.getItem(key)).toBe(JSON.stringify(['1.0.1']))
+    expect(mockFirmwareUpdaterState.updateCount).toBe(0)
+  })
+
+  it('reports current firmware and failed manual checks', async () => {
+    saveRackDocument(buildHydratedRackDocument())
+    mockTransportState.idnResponse = ['Uncommon Devices Inc.,Dr. PD,ABC,1.0.0']
+    const fetchMock = vi.fn(async () => buildFetchResponse([buildFirmwareRelease('1.0.0')]))
+    vi.stubGlobal('fetch', fetchMock)
+    mockUSB([createUSBDevice()])
+    render(<RackView />)
+    await pairNewDeviceFromMenu()
+    await openPairedDeviceSubmenu(/dr\. pd/i)
+    await userEvent.click(screen.getByRole('menuitem', { name: /update firmware/i }))
+    expect(await screen.findByText(/firmware is up to date/i)).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'OK' }))
+    fetchMock.mockRejectedValueOnce(new Error('offline'))
+    await openPairedDeviceSubmenu(/dr\. pd/i)
+    await userEvent.click(screen.getByRole('menuitem', { name: /update firmware/i }))
+    expect(await screen.findByText(/could not check for firmware updates/i)).toBeInTheDocument()
+  })
+
   it('persists prompt suppression when declining with the checkbox selected', async () => {
     saveRackDocument(buildHydratedRackDocument())
     mockTransportState.idnResponse = ['Uncommon Devices Inc.,Dr. PD,ABC,1.0.0']
@@ -3651,7 +3689,7 @@ describe('RackView', () => {
     expect(stored.pairedDevices?.[0]?.firmwareVersion).toBe('1.0.1')
   })
 
-  it('shows hardware version above firmware version in the paired device submenu', async () => {
+  it('shows firmware details without the hardware revision in the paired device submenu', async () => {
     mockTransportState.idnResponse = ['Uncommon Devices Inc.,Dr. PD,ABC,1.0.1']
     mockTransportState.hardwareRevisionResponse = ['R2605-A']
     saveRackDocument(buildBoundHydratedRackDocument())
@@ -3662,24 +3700,20 @@ describe('RackView', () => {
       const stored = JSON.parse(
         window.localStorage.getItem('drpd:rack:document') ?? '{}',
       ) as RackDocument
-      expect(stored.pairedDevices?.[0]?.hardwareRevision).toBe('R2605-A')
+      expect(stored.pairedDevices?.[0]?.firmwareVersion).toBe('1.0.1')
     })
 
     await openApplicationSubmenu('Devices')
     const deviceMenu = await screen.findByRole('menuitem', { name: /Dr\. PD/ })
     await userEvent.hover(deviceMenu)
 
-    const hardwareItem = await screen.findByRole('menuitem', {
-      name: 'Hardware version: R2605-A',
-    })
     const firmwareItem = await screen.findByRole('menuitem', {
       name: 'Firmware version: 1.0.1',
     })
     expect(screen.getByRole('menuitem', { name: 'Firmware build: abc12345-dirty' })).toBeDisabled()
-    expect(hardwareItem).toBeDisabled()
+    expect(screen.queryByRole('menuitem', { name: /hardware version/i })).not.toBeInTheDocument()
+    expect(screen.queryByText(/R2605-A/)).not.toBeInTheDocument()
     expect(firmwareItem).toBeDisabled()
-    expect(hardwareItem.compareDocumentPosition(firmwareItem) & Node.DOCUMENT_POSITION_FOLLOWING)
-      .not.toBe(0)
   })
 
   it('auto-connects the most recently connected paired device at startup', async () => {

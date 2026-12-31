@@ -48,7 +48,7 @@ Channel behavior:
 - Production users are never offered beta firmware.
 - If the connected device currently has beta firmware installed while the user is on production, the frontend can still offer a newer stable release.
 
-The channel selector is in the Rack header settings modal.
+Each paired device submenu exposes **Update channel**. All devices share the same channel preference.
 
 ## Update check timing
 
@@ -64,6 +64,10 @@ The decision flow is:
 6. If the release is newer and not suppressed, the update prompt is shown.
 
 Decision logic lives in `src/lib/firmware/updateCheck.ts`. Rack integration lives in `src/features/rack/RackView.tsx`.
+
+For a connected device, **Update firmware...** fetches the manifest again and
+uses the same channel and version checks. It ignores prompt suppression for
+this check only. Upload still requires explicit confirmation.
 
 ## Prompt suppression
 

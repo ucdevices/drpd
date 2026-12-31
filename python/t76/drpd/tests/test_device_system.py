@@ -32,6 +32,24 @@ class TestDeviceSystem(unittest.IsolatedAsyncioTestCase):
 
         internal.write_ascii_and_check.assert_awaited_once_with("*RST")
 
+    async def test_get_firmware_build(self) -> None:
+        for build in ("511caa9", "511caa9-dirty", "unknown"):
+            with self.subTest(build=build):
+                internal = MagicMock()
+                query = AsyncMock(return_value=[build])
+                internal.query_ascii_values_and_check = query
+                system = DeviceSystem(internal)
+                self.assertEqual(await system.get_firmware_build(), build)
+                query.assert_awaited_once_with(
+                    "SYST:BUILD?", DeviceInternal.parse_scpi_string
+                )
+
+    async def test_empty_firmware_build(self) -> None:
+        internal = MagicMock()
+        internal.query_ascii_values_and_check = AsyncMock(return_value=[])
+        with self.assertRaises(ValueError):
+            await DeviceSystem(internal).get_firmware_build()
+
     async def test_get_hardware_revision(self) -> None:
         internal = MagicMock()
         internal.query_ascii_values_and_check = AsyncMock(return_value=["R2605-A"])

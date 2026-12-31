@@ -107,7 +107,7 @@ import t76
 version = os.environ["PACKAGE_VERSION"]
 assert t76.__version__ == version
 assert importlib.metadata.version("t76") == version
-assert importlib.metadata.metadata("t76")["License-Expression"] == "AGPL-3.0-only"
+assert importlib.metadata.metadata("t76")["License-Expression"] == "AGPL-3.0-or-later"
 assert importlib.resources.files("t76.drpd.app").joinpath("app.tcss").is_file()
 PY
     "$SMOKE_PYTHON" -m t76 --version

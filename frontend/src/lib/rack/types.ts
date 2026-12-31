@@ -57,8 +57,6 @@ export interface RackDeviceRecord {
   deviceSerialNumber?: string
   ///< Optional firmware version reported by the device.
   firmwareVersion?: string
-  ///< Optional hardware revision reported by the device.
-  hardwareRevision?: string
   ///< Git revision of the firmware, including any local change marker.
   firmwareBuild?: string
   ///< Optional USB product name.

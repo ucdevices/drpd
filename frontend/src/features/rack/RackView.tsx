@@ -342,7 +342,6 @@ const mergeRackDeviceIdentity = (
     deviceSerialNumber: identity.serialNumber || record.deviceSerialNumber,
     firmwareVersion: identity.firmwareVersion || record.firmwareVersion,
     firmwareBuild: identity.firmwareBuild,
-    hardwareRevision: identity.hardwareRevision || record.hardwareRevision,
   }
 }
 
@@ -1491,13 +1490,24 @@ export const RackView = ({
     }
   }, [deviceDefinitions])
 
+  const [firmwareCheckMessage, setFirmwareCheckMessage] = useState<string | null>(null)
+  const checkingFirmware = 'Checking for firmware updates...'
+  const manualCheckActive = useRef(false)
+  const manualCheckGeneration = useRef(0)
+
+  /** Share release selection and upload confirmation for automatic and explicit checks. */
   const checkConnectedDeviceFirmwareUpdate = useCallback(async (
     record: RackDeviceRecord,
     identity: DeviceIdentity | null,
+    manual = false,
   ): Promise<void> => {
+    if (!manual && manualCheckActive.current) return
+    const generation = manualCheckGeneration.current
+    const versionError = 'Unable to read the firmware version. Reconnect Dr. PD and try again.'
     const installedFirmwareVersion = identity?.firmwareVersion || record.firmwareVersion
     if (!installedFirmwareVersion) {
       console.info('[firmware-update] decision=no-upgrade installed=unknown candidate=none reason=missing-installed-version')
+      if (manual) setFirmwareCheckMessage(versionError)
       return
     }
 
@@ -1508,12 +1518,20 @@ export const RackView = ({
       console.info(
         `[firmware-update] decision=no-upgrade installed=${installedFirmwareVersion} candidate=none reason=invalid-installed-version`,
       )
+      if (manual) setFirmwareCheckMessage(versionError)
       return
     }
 
     console.info(`[firmware-update] installed=${normalizedInstalledFirmwareVersion}`)
     try {
       const releases = await fetchFirmwareReleases()
+      if (generation !== manualCheckGeneration.current) return
+      if (manual && !deviceStatesRef.current.some(
+        entry => entry.record.id === record.id && entry.status === 'connected',
+      )) {
+        setFirmwareCheckMessage('Device disconnected. Reconnect Dr. PD and try again.')
+        return
+      }
       const channel = firmwareUpdateChannelRef.current
       const candidate = selectReleaseForChannel(releases, channel)
       console.info(
@@ -1523,14 +1541,20 @@ export const RackView = ({
         installedFirmwareVersion: normalizedInstalledFirmwareVersion,
         channel,
         releases,
-        isPromptSuppressed: isFirmwareUpdatePromptSuppressed,
+        isPromptSuppressed: manual ? undefined : isFirmwareUpdatePromptSuppressed,
       })
       if (decision.kind !== 'update-available') {
         console.info(
           `[firmware-update] decision=no-upgrade installed=${normalizedInstalledFirmwareVersion} candidate=${candidate?.versionText ?? 'none'} reason=${decision.reason}`,
         )
+        if (manual) {
+          setFirmwareCheckMessage(decision.reason === 'no-release'
+            ? 'No firmware releases are available on this channel.'
+            : 'Firmware is up to date for the selected channel.')
+        }
         return
       }
+      if (manual) setFirmwareCheckMessage(null)
       console.info(
         `[firmware-update] decision=upgrade installed=${decision.installedVersionText} target=${decision.release.versionText} channel=${channel}`,
       )
@@ -1544,11 +1568,33 @@ export const RackView = ({
         statusMessage: 'A newer firmware version is available for the connected device.',
       })
     } catch (error) {
+      if (generation !== manualCheckGeneration.current) return
+      if (manual) setFirmwareCheckMessage('Could not check for firmware updates. Check your connection and try again.')
       console.warn(
         `[firmware-update] Firmware update check failed: ${error instanceof Error ? error.message : String(error)}`,
       )
     }
   }, [])
+
+  /** Ignore pending automatic results while the user checks a specific device. */
+  const checkFirmwareManually = useCallback(async (record: RackDeviceRecord) => {
+    if (manualCheckActive.current) return
+    manualCheckActive.current = true
+    const generation = ++manualCheckGeneration.current
+    setFirmwareCheckMessage(checkingFirmware)
+    try {
+      await checkConnectedDeviceFirmwareUpdate(record, null, true)
+    } finally {
+      if (generation === manualCheckGeneration.current) manualCheckActive.current = false
+    }
+  }, [checkConnectedDeviceFirmwareUpdate])
+
+  /** Discard late results if the check was cancelled. */
+  const closeFirmwareCheck = () => {
+    manualCheckGeneration.current += 1
+    manualCheckActive.current = false
+    setFirmwareCheckMessage(null)
+  }
 
   useEffect(() => {
     const usb = typeof navigator === 'undefined' ? undefined : navigator.usb
@@ -3445,19 +3491,12 @@ export const RackView = ({
     const buildPairedDeviceMenuItem = (record: RackDeviceRecord): MenuItem => {
       const state = deviceStates.find((entry) => entry.record.id === record.id)
       const isConnected = state?.status === 'connected'
-      const hasFirmwareUpdatePrompt = firmwareUpdatePrompt?.deviceRecordId === record.id
       return {
         id: `paired-device-${record.id}`,
         type: 'submenu' as const,
         label: record.displayName,
         muted: !isConnected,
         items: [
-          {
-            id: `paired-device-${record.id}-hardware`,
-            label: `Hardware version: ${record.hardwareRevision ?? 'Unknown'}`,
-            disabled: true,
-            onSelect: () => undefined,
-          },
           {
             id: `paired-device-${record.id}-firmware`,
             label: `Firmware version: ${record.firmwareVersion ?? 'Unknown'}`,
@@ -3484,8 +3523,8 @@ export const RackView = ({
           {
             id: `paired-device-${record.id}-update-firmware`,
             label: 'Update firmware...',
-            disabled: !hasFirmwareUpdatePrompt || isFirmwareUploadBusy,
-            onSelect: () => undefined,
+            disabled: !isConnected || firmwareUpdatePrompt !== null || firmwareCheckMessage !== null,
+            onSelect: () => void checkFirmwareManually(record),
           },
           {
             id: `paired-device-${record.id}-firmware-channel`,
@@ -3724,6 +3763,8 @@ export const RackView = ({
     activeDriver,
     canInstall,
     deviceStates,
+    checkFirmwareManually,
+    firmwareCheckMessage,
     firmwareUpdateChannel,
     firmwareUpdatePrompt,
     handleConnectPairedDevice,
@@ -3734,7 +3775,6 @@ export const RackView = ({
     handleOpenDocumentation,
     handleRemoveDevice,
     handleRefreshActiveDeviceState,
-    isFirmwareUploadBusy,
     messageLogMenuItems,
     modeMenuItems,
     pairedDevices,
@@ -3878,6 +3918,20 @@ export const RackView = ({
           <div className={`${styles.notice} ${styles.noticeInfo}`}>No racks available.</div>
         ) : null}
       </main>
+      <Dialog
+        open={firmwareCheckMessage !== null}
+        title="Firmware update"
+        onOpenChange={(open) => {
+          if (!open) closeFirmwareCheck()
+        }}
+        footer={(
+          <DialogButton variant="primary" onClick={closeFirmwareCheck}>
+            {firmwareCheckMessage === checkingFirmware ? 'Cancel' : 'OK'}
+          </DialogButton>
+        )}
+      >
+        <p>{firmwareCheckMessage}</p>
+      </Dialog>
       <FirmwareUpdateDialog
         prompt={firmwareUpdatePrompt}
         busy={isFirmwareUploadBusy}

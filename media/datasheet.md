@@ -28,7 +28,7 @@ Date: 2026-03-27
 - **PPS / EPR support up to 48V / 5A / 240W:** analyze and test modern USB-PD implementations
 - **Real-time control software:** runs in Chrome or Edge on Windows, macOS, Linux, and Android. No drivers or installation required; just open the web app and connect the device.
 - **First-class automation support:** Python and JavaScript host libraries for integration, plus support for industry-standard SCPI and USBTMC command interfaces
-- **Open-source hardware, firmware, and software:** repairable, modifiable, and transparent design with schematics and source code available on GitHub under GPLv3
+- **Open-source hardware, firmware, and software:** repairable, modifiable, and transparent design with schematics and source code available on GitHub under AGPLv3 or later
 
 ---
 
@@ -46,7 +46,7 @@ Date: 2026-03-27
 | Sampling frequency | 200 MHz edge timing, 10 s/S for voltage/current |
 | Triggering | Preamble start, message start, header start, message complete, message type, sender, protocol errors |
 | External sync | Pulse high, pulse low, invert, pull-down. Latency typically less than 30 µs relative to event; varies with communication complexity and trigger event* |
-| Protection | Programmable overvoltage and overcurrent. Independent protection for pass-through USB-C connection and banana connectors. ESD protection on all ports* |
+| Protection | Programmable overvoltage and overcurrent protection with automatic disconnection of both the pass-through USB-C port and banana connectors. ESD protection on all ports* |
 | Operating temperature | 0ºC to 55ºC (32ºF to 131ºF) |
 | Storage temperature | -20ºC to 70ºC (-4ºF to 158ºF) |
 | Humidity | 5% to 90% RH non-condensing |
@@ -79,7 +79,7 @@ _* Preliminary typical specifications at 25ºC / 50% RH non-condensing. Subject 
 | Data export | Real-time CSV streaming, offline log download in CSV and JSON formats |
 | Compatibility | Python, JavaScript, SCPI over USBTMC |
 | Firmware updates | USB DFU over USB. New firmware versions can be uploaded directly from the web interface or using standard DFU tools. |
-| Licensing | Hardware, firmware, and software are fully open-source under GPLv3 |
+| Licensing | Hardware, firmware, and software are fully open-source under AGPLv3 or later |
 | Unlockable functions | **All functions are available at no additional cost and are subscription-free; all processing is done locally on the host to ensure privacy and security** |
 
 ## Sink Mode
