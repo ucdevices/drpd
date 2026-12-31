@@ -6,6 +6,7 @@
  */
 
 #include "app.hpp"
+#include "current_report.hpp"
 
 #include <algorithm>
 #include <utility>
@@ -343,8 +344,13 @@ void App::_init() {
 }
 
 void App::_loop() {
+    CurrentReport currentReport;
     while (true) {
         _analogMonitor.readVBusValues();
+        _reportedCurrent.store(currentReport.update(
+            _ccBusController.state() == Logic::CCBusState::Unattached,
+            _analogMonitor.protocolVBusVoltage(), _analogMonitor.vBusCurrent(),
+            _analogMonitor.protocolVBusCaptureTimestampUs()), std::memory_order_relaxed);
         _vbusManager.processPendingNotifications();
         _processSinkErrorEvents();
         _serviceDeferredPersistentConfigSave();

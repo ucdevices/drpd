@@ -498,6 +498,7 @@ namespace T76::DRPD {
         bool _statusLedSupported{false}; ///< True on R2605-A and later boards with GPIO29 LED hardware.
 
         PHY::AnalogMonitor _analogMonitor;
+        std::atomic<float> _reportedCurrent{0.0f}; ///< Idle-filtered SCPI current in amperes.
         PHY::BMCDecoder _bmcDecoder;
         PHY::BMCEncoder _bmcEncoder;
         PHY::CCBusManager _ccBusManager;
