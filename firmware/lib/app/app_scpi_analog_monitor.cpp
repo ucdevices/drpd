@@ -22,7 +22,7 @@ void App::_measureAllAnalogValues(const std::vector<T76::SCPI::ParameterValue> &
     std::string response = 
         std::to_string(readings.captureTimestampUs) + "," +
         formatAnalogValue(_analogMonitor.vBusVoltage()) + "," +
-        formatAnalogValue(_analogMonitor.vBusCurrent()) + "," +
+        formatAnalogValue(_reportedCurrent.load(std::memory_order_relaxed)) + "," +
         formatAnalogValue(readings.dutCC1Voltage) + "," +
         formatAnalogValue(readings.dutCC2Voltage) + "," +
         formatAnalogValue(readings.usdsCC1Voltage) + "," +
@@ -42,7 +42,7 @@ void App::_measureVBusVoltage(const std::vector<T76::SCPI::ParameterValue> &) {
 }
 
 void App::_measureVBusCurrent(const std::vector<T76::SCPI::ParameterValue> &) {
-    _sendTransportTextResponse(formatAnalogValue(_analogMonitor.vBusCurrent()));
+    _sendTransportTextResponse(formatAnalogValue(_reportedCurrent.load(std::memory_order_relaxed)));
 }
 
 void App::_measureRawVBusCurrent(const std::vector<T76::SCPI::ParameterValue> &) {
